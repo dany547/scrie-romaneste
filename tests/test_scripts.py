@@ -1380,7 +1380,8 @@ class TestTrimiteriDocumentatie(unittest.TestCase):
         rand_blog = next(
             (l for l in rutare.splitlines() if "articol simplu / blog" in l), None)
         self.assertIsNotNone(rand_blog, "lipsește rândul implicit de articol/blog")
-        for inclus in ("seo/titluri.md", "seo/flux-articol.md", "limba/revizie-contextuala.md"):
+        for inclus in ("seo/titluri.md", "seo/flux-articol.md",
+                       "limba/revizie-contextuala.md", "limba/verbe-potrivite.md"):
             self.assertIn(inclus, rand_blog, f"lipsește din rândul implicit de blog: {inclus}")
         for exclus in ("seo/geo.md", "seo/blog-keyword.md", "seo/core.md", "seo/grounding.md"):
             self.assertNotIn(exclus, rand_blog,
@@ -1408,7 +1409,7 @@ class TestTrimiteriDocumentatie(unittest.TestCase):
                              f"SKILL.md depășește bugetul de 18000 bytes: {skill_path.stat().st_size}")
         for ruta in ("editare/rescriere scurtă", "audit", "articol simplu / blog",
                      "reclame/", "social/", "markup.md",
-                     "cli-verificare.md", "revizie-contextuala.md"):
+                     "cli-verificare.md", "revizie-contextuala.md", "verbe-potrivite.md"):
             self.assertIn(ruta, skill, f"rută lipsă din SKILL.md: {ruta}")
         # Proiecția markup are prioritate față de verifica.py crud, inclusiv în audit și pe drafturi lungi.
         self.assertIn("inclusiv în modul `audit` și pe drafturi lungi", skill)

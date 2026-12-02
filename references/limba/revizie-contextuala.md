@@ -18,7 +18,10 @@ propoziție întrebi, în ordine (întâi, la text literar: „ce imagine sau ac
 concretă e aici?”; dacă nu există, taie propoziția, nu o rescrie):
 
 1. **Verb–obiect:** cine face ce, cui? Verbul cere un obiect de tipul potrivit
-   (o decizie se „ia", o cerere se „trimite", o întrebare se „pune")?
+   (o decizie se „ia", o cerere se „trimite", o întrebare se „pune")? Dacă e
+   verb-umbrelă (*face, oferă, asigură, permite*), există un verb concret de
+   mecanism? Regimul (caz, prepoziție, diateză) și registrul verbului se
+   potrivesc profilului ales? (Ghid practic: `verbe-potrivite.md`.)
 2. **Sensul expresiei:** formula există ca formulă, sau sunt doar cuvinte
    corecte puse unul lângă altul? Expresiile nu se traduc cuvânt cu cuvânt.
 3. **Referentul:** fiecare pronume, demonstrativ și posesiv trimite la un

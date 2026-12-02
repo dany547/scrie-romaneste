@@ -94,3 +94,9 @@ Reflexivul impersonal e normal în text tehnic și juridic. Nu le elimina mecani
 Persoana I și a II-a apropie textul de cititor și se potrivesc ghidurilor,
 blogului și emailului. Persoana a III-a se potrivește textelor oficiale și
 științifice. Alege una la începutul textului și nu comuta.
+
+Preferă verbul concret de mecanism în locul verbelor-umbrelă (*asigură, oferă,
+realizează, efectuează, optimizează*), evită lanțurile de gerunzii calchiate din
+engleză (*fiind…, permițând…, rezultând în…*) și folosește prezentul sau
+conjunctivul în instrucțiuni în locul viitorului repetat cu „va" (detalii și
+colocări: `verbe-potrivite.md`).

@@ -427,23 +427,61 @@ class TestCalcuri(unittest.TestCase):
         self.assertEqual(date["schema_version"], 1)
         self.assertNotIsInstance(date["schema_version"], bool)
         self.assertEqual(date["status"], "draft_nevalidat_uman")
-        self.assertTrue(date["reguli"])
-        for regula in date["reguli"]:
-            self.assertIn("franeaz", regula["verb_stem"])
-            self.assertIn("incarc", regula["obiect_stem"])
+        reguli = date["reguli"]
+        self.assertGreaterEqual(len(reguli), 9)
+        per_id = {r["id"]: r for r in reguli}
+        self.assertEqual(len(per_id), len(reguli), "id-uri duplicate în calcuri.json")
+        for regula in reguli:
+            self.assertTrue(regula["verb_stem"], regula["id"])
+            self.assertTrue(regula["obiect_stem"], regula["id"])
             sugestie = regula["sugestie"]
-            # mesaj neutru: marchează perechea pentru recitire, fără calc
-            # sau site prezise, fără reformulare de web-copy în mesajul fix
-            self.assertIn("de recitit în context", sugestie)
-            self.assertIn("nu e verdict", sugestie)
-            for cuvant in ("site", "pagin", "slows down", "încetinește"):
-                self.assertNotIn(cuvant, sugestie)
-            # forma ambiguă «frâna» doar cu marcă contextuală; sarcina exclusă
-            self.assertIn("incarcatur\\w*", regula["exceptii_obiect"])
-            contextuale = {i["stem"]: i["contexte"]
-                           for i in regula.get("verb_contexte", [])}
-            self.assertIn("frana", contextuale)
-            self.assertTrue(contextuale["frana"])
+            self.assertIn("de recitit în context", sugestie, regula["id"])
+            self.assertIn("nu e verdict", sugestie, regula["id"])
+        frana = per_id["frana-incarcare"]
+        self.assertIn("franeaz", frana["verb_stem"])
+        self.assertIn("incarc", frana["obiect_stem"])
+        # mesaj neutru: fără calc sau site prezise pe frânare/încărcare
+        for cuvant in ("site", "pagin", "slows down", "încetinește"):
+            self.assertNotIn(cuvant, frana["sugestie"])
+        self.assertIn("incarcatur\\w*", frana["exceptii_obiect"])
+        contextuale = {i["stem"]: i["contexte"]
+                       for i in frana.get("verb_contexte", [])}
+        self.assertIn("frana", contextuale)
+        self.assertTrue(contextuale["frana"])
+
+    def test_reguli_noi_verbe_prind_calcurile_si_tac_pe_controale(self):
+        """Noile colocări verb–obiect semnalează calcurile uzuale și tac pe uzul firesc."""
+        suspecte = (
+            "Am făcut o decizie rapidă ieri.\n",
+            "Automatizarea salvează timp echipei în fiecare zi.\n",
+            "Am cheltuit douăzeci de minute pe raport.\n",
+            "Plătește atenție la detalii.\n",
+            "Agenția rulează o campanie nouă pe Meta.\n",
+            "Echipa a lovit obiectivul trimestrial.\n",
+            "Produsul livrează valoare imediată.\n",
+            "Articolele construiesc încredere pe termen lung.\n",
+        )
+        for text in suspecte:
+            cod, iesire, _ = ruleaza("-", text=text)
+            self.assertEqual(cod, 1, f"trebuia semnalat:\n{text}{iesire}")
+            self.assertIn("minor|colocare_de_verificat|L1|", iesire)
+
+        controale = (
+            "Am luat o decizie rapidă ieri.\n",
+            "Salvează fișierul înainte să închizi fereastra.\n",
+            "Automatizarea economisește timp echipei.\n",
+            "Am cheltuit două sute de lei pe materiale.\n",
+            "Cheltuiala cu timpul de așteptare a scăzut.\n",
+            "Plătește factura până vineri.\n",
+            "Scriptul rulează testele în treizeci de secunde.\n",
+            "Echipa a atins obiectivul trimestrial.\n",
+            "Curierul livrează coletul cu valoare ramburs.\n",
+            "Livrăm materiale ca să valorificăm stocul.\n",
+            "Echipa câștigă încrederea clienților prin dovezi.\n",
+        )
+        for text in controale:
+            cod, iesire, _ = ruleaza("-", text=text)
+            self.assertEqual(cod, 0, f"fals pozitiv pe control:\n{text}{iesire}")
 
 
 if __name__ == "__main__":

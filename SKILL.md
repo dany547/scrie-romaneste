@@ -58,7 +58,7 @@ Patru reguli de decizie, înaintea oricărei liste:
 - Clickbait de tabloid și titlu-șablon de agenție („Ghidul suprem”, „Tot ce trebuie să știi” — `references/seo/titluri.md`).
 
 **Obligatoriu**:
-- Diateza activă (`references/limba/gramatica-stil.md` §4), cititor concret (`references/limba/scris-eficient.md`) și diacritice cu virgulă (`ș`, `ț`), nu sedilă (`ş`, `ţ`).
+- Diateza activă (`references/limba/gramatica-stil.md` §4), verbe concrete de mecanism și colocații firești potrivite profilului de voce (`references/limba/verbe-potrivite.md`), cititor concret (`references/limba/scris-eficient.md`) și diacritice cu virgulă (`ș`, `ț`), nu sedilă (`ş`, `ţ`).
 - Fără fapte, cifre, citate sau date de business inventate (`references/limba/tipare-ro.md`, `sursa_fabricata`, `references/seo/grounding.md`): ce lipsește se cere sau rămâne `[DE COMPLETAT: …]`. Fără date reale/personale de client neautorizate.
 - Nu livra cuvinte pe care nu le poți susține. `verifica.py` și `--human-voice` nu au dicționar; `scripts/check-cuvinte.py` dă suspecți de verificat, nu verdicte (lipsa ≠ inexistență). Verifici forma, lema, sensul și registrul doar în surse permise, manual, fără scraping (`references/limba/revizie-contextuala.md` §acces); sugestiile nu confirmă; la neclar întrebi (`references/limba/tipare-ro.md` §cuvant_inexistent).
 - Pentru conținut online: titlu cu promisiune concretă (`references/seo/titluri.md`) și deschidere directă (`references/seo/flux-articol.md`).
@@ -72,11 +72,11 @@ Exemplu cap-coadă: `references/limba/flux-exemplu.md`.
 1. **LOAD** — stabilește modul, profilul de voce și ruta din tabel:
    - **editare/rescriere scurtă**: `references/limba/anti-tipare-ai.md` la rescriere; nu încărca restul `references/` și nici manualul CLI.
    - **audit**: rulează întâi `scripts/verifica.py` (pe HTML/Gutenberg, proiectează întâi via `references/seo/markup.md`), apoi încarcă referințe doar la nevoie.
-   - **articol simplu / blog (implicit)**: `references/limba/anti-tipare-ai.md`, `references/limba/exemple-voce.md` (pentru voce vie), `titluri.md`, `flux-articol.md` și `revizie-contextuala.md`. Încarcă `grounding.md` **doar** la date comerciale/de business, iar `blog-keyword.md`, `core.md`, `geo.md` **doar** pe trigger separat. La **text pur literar**, sari peste partea SEO și protejează repetiția, ritmul și dialogul.
+   - **articol simplu / blog (implicit)**: `references/limba/anti-tipare-ai.md`, `references/limba/exemple-voce.md` (pentru voce vie), `references/limba/verbe-potrivite.md`, `titluri.md`, `flux-articol.md` și `revizie-contextuala.md`. Încarcă `grounding.md` **doar** la date comerciale/de business, iar `blog-keyword.md`, `core.md`, `geo.md` **doar** pe trigger separat. La **text pur literar**, sari peste partea SEO și protejează repetiția, ritmul și dialogul.
    - **reclame / social / markup / CLI avansat / doar metadate**: urmează direct rândul din tabel (`reclame/`, `social/`, `markup.md`, `cli-verificare.md`; pentru doar metadate/heading-uri, nu edita corpul).
-2. **CONTRACT** (intern, nu în livrare) — fixează **decizia cititorului**, **dovezile confirmate**, publicul, canalul/genul, registrul, `tu`/`dumneavoastră`, limitele de platformă la reclame (`references/reclame/platforme.md`) și incertitudinile reale (fără cote fixe de lungime/cuvinte-cheie). Cere o singură dată, grupat, doar ce e indispensabil.
+2. **CONTRACT** (intern, nu în livrare) — fixează **decizia cititorului**, **dovezile confirmate**, publicul, canalul/genul, registrul (inclusiv registrul verbal din `verbe-potrivite.md`), `tu`/`dumneavoastră`, limitele de platformă la reclame (`references/reclame/platforme.md`) și incertitudinile reale (fără cote fixe de lungime/cuvinte-cheie). Cere o singură dată, grupat, doar ce e indispensabil.
 3. **CONTEXT** — la conținut comercial, adună datele reale după conținut (`CLAUDE.md`/`AGENTS.md`, proiect, pagină publicată, conversație); detalii în `references/seo/grounding.md`. Sari la text literar sau fără date de business.
-4. **DRAFT** — dintr-o trecere (`references/limba/scris-eficient.md` §1); pe text lung, pe bucăți cu `scripts/verifica.py` între ele (pe HTML/Gutenberg, proiectează întâi via `references/seo/markup.md`).
+4. **DRAFT** — dintr-o trecere (`references/limba/scris-eficient.md` §1), cu verbe concrete de mecanism în locul verbelor-umbrelă (`verbe-potrivite.md`); pe text lung, pe bucăți cu `scripts/verifica.py` între ele (pe HTML/Gutenberg, proiectează întâi via `references/seo/markup.md`).
 5. **AUTOCORECȚIE** — rulează `scripts/verifica.py <fișier>` (pe HTML/Gutenberg, proiectează **întâi** via `references/seo/markup.md` și rulează `verifica.py --fara-seo` pe proiecții; combină `--human-voice` unde e util; `--fara-seo` pentru non-online/literar; `--reclame` pentru anunțuri `H1:`/`D1:`/`Text:`/`Titlu:`). Verifică titlul, meta și excerptul separat lângă corp. Aplică `→` cu acord și topică; citește `human-voice` în context (blochează doar garbage, contaminare, placeholder-e).
    Apoi `references/limba/revizie-contextuala.md`: propoziție cu propoziție + **revizia obligatorie pe câmpuri** înainte de livrarea articolelor/paginilor online (SEO title, H1, meta, excerpt separat dacă se aplică, fiecare H2/H3 — snippet/outline, apoi față de secțiunea reală și decizia cititorului; verdict per câmp, citat/motiv/înlocuire minimă cu dovezi; textul bun rămâne neatins). Pe text persuasiv, testul §J din `anti-tipare-ai.md`.
 6. **PASUL DOI** — reauditează textul corectat; maxim 2 cicluri pe FINAL, apoi escaladează. Observațiile rămân interne.
@@ -98,9 +98,9 @@ Exemplu cap-coadă: `references/limba/flux-exemplu.md`.
 
 | Rută / Task | Fișiere de încărcat |
 |---|---|
-| editare/rescriere scurtă | `limba/anti-tipare-ai.md` (opțional `limba/exemple-voce.md`) |
+| editare/rescriere scurtă | `limba/anti-tipare-ai.md` (opțional `limba/exemple-voce.md`, `limba/verbe-potrivite.md`) |
 | audit | întâi `scripts/verifica.py` (sau `seo/markup.md` întâi pe HTML/WP); apoi doar ce semnalează |
-| articol simplu / blog (implicit) | `seo/titluri.md`, `seo/flux-articol.md`, `limba/revizie-contextuala.md` (+ `limba/anti-tipare-ai.md`) |
+| articol simplu / blog (implicit) | `seo/titluri.md`, `seo/flux-articol.md`, `limba/revizie-contextuala.md`, `limba/verbe-potrivite.md` (+ `limba/anti-tipare-ai.md`) |
 | conținut comercial / date de business | adaugă `seo/grounding.md` (doar când există date de firmă/produs/preț) |
 | cercetare cuvinte-cheie / intenție | `seo/blog-keyword.md` |
 | SEO tehnic, on-page, specific RO | `seo/core.md` |
@@ -117,7 +117,7 @@ Exemplu cap-coadă: `references/limba/flux-exemplu.md`.
 | CLI avansat / script individual | `limba/cli-verificare.md` |
 
 Index `references/`:
-- `limba/`: `anti-tipare-ai.md`, `exemple-voce.md`, `revizie-contextuala.md`, `human-voice-validator.md`, `cli-verificare.md`, `flux-exemplu.md`, `tipare-ro.md`, `gramatica-stil.md`, `scris-eficient.md`, `modelisme.md`, `calcuri.json`, `scoring-checklist.md`.
+- `limba/`: `anti-tipare-ai.md`, `exemple-voce.md`, `verbe-potrivite.md`, `revizie-contextuala.md`, `human-voice-validator.md`, `cli-verificare.md`, `flux-exemplu.md`, `tipare-ro.md`, `gramatica-stil.md`, `scris-eficient.md`, `modelisme.md`, `calcuri.json`, `scoring-checklist.md`.
 - `seo/`: `core.md`, `grounding.md`, `titluri.md`, `flux-articol.md`, `geo.md`, `schema.md`, `ecommerce.md`, `blog-keyword.md`, `local.md`, `avansat.md`, `markup.md`, `scoring-checklist.md`.
 - `reclame/`: `platforme.md`, `voce.md`.
 - `social/`: `README.md`, `organic.md`, `blog-personal.md`.

@@ -17,6 +17,118 @@
       "exceptii_verb": ["sistem\\w* de franare"],
       "exceptii_obiect": ["incarcator", "incarcatur\\w*"],
       "sugestie": "de recitit în context: poate fi calc, metaforă legitimă sau frânare fizică legitimă (ex. la rampa de încărcare); nu e verdict"
+    },
+    {
+      "id": "face-decizie",
+      "descriere": "«a face» lângă «decizie» — pereche de recitit: poate fi calc (alternativă: a lua o decizie) sau construcție legitimă; nu e verdict",
+      "verb_stem": ["face", "facem", "faceti", "facut", "facand"],
+      "verb_contexte": [
+        {
+          "stem": "faca",
+          "contexte": ["sa"]
+        }
+      ],
+      "obiect_stem": ["decizi"],
+      "exceptii_verb": ["facere\\w*"],
+      "sugestie": "de recitit în context: «a face» lângă decizie poate fi calc (alternativă uzuală: a lua o decizie); nu e verdict"
+    },
+    {
+      "id": "salva-timp",
+      "descriere": "«a salva» lângă «timp/minute» — pereche de recitit: poate fi calc după «save time»; nu e verdict",
+      "verb_stem": ["salveaz", "salvez", "salvand", "salvam", "salvai", "salvati", "salvau", "salvat"],
+      "verb_contexte": [
+        {
+          "stem": "salva",
+          "contexte": ["a", "sa", "(?:pot|poti|putem|puteti|poate)", "(?:voi|vei|va|vom|veti|vor)", "trebuie(?:\\s+sa)?", "ar(?:\\s+trebui)?(?:\\s+sa)?"]
+        }
+      ],
+      "obiect_stem": ["timp", "minut"],
+      "exceptii_obiect": ["timpuriu", "timpurie", "timpurii"],
+      "sugestie": "de recitit în context: «a salva» lângă timp poate fi calc (alternativă uzuală: a economisi / a câștiga); nu e verdict"
+    },
+    {
+      "id": "cheltui-timp",
+      "descriere": "«a cheltui» lângă «timp/minute» — pereche de recitit: poate fi calc după «spend time»; nu e verdict",
+      "verb_stem": ["cheltuies", "cheltuie", "cheltuia", "cheltuim", "cheltuit", "cheltuind"],
+      "verb_contexte": [
+        {
+          "stem": "cheltui",
+          "contexte": ["a", "sa", "(?:pot|poti|putem|puteti|poate)", "(?:voi|vei|va|vom|veti|vor)", "trebuie(?:\\s+sa)?", "ar(?:\\s+trebui)?(?:\\s+sa)?"]
+        }
+      ],
+      "obiect_stem": ["timp", "minut"],
+      "exceptii_verb": ["cheltuial\\w*", "cheltuiel\\w*"],
+      "exceptii_obiect": ["timpuriu", "timpurie", "timpurii"],
+      "sugestie": "de recitit în context: «a cheltui» lângă timp poate fi calc (alternativă uzuală: a petrece / a aloca); nu e verdict"
+    },
+    {
+      "id": "plati-atentie",
+      "descriere": "«a plăti» lângă «atenție» — pereche de recitit: poate fi calc după «pay attention»; nu e verdict",
+      "verb_stem": ["platesc", "platest", "platea", "platim", "platit", "platind"],
+      "verb_contexte": [
+        {
+          "stem": "plati",
+          "contexte": ["a", "sa", "(?:pot|poti|putem|puteti|poate)", "(?:voi|vei|va|vom|veti|vor)", "trebuie(?:\\s+sa)?", "ar(?:\\s+trebui)?(?:\\s+sa)?"]
+        }
+      ],
+      "obiect_stem": ["atenti"],
+      "exceptii_verb": ["platitor\\w*"],
+      "sugestie": "de recitit în context: «a plăti» lângă atenție poate fi calc (alternativă uzuală: a acorda atenție / a fi atent); nu e verdict"
+    },
+    {
+      "id": "rula-campanie",
+      "descriere": "«a rula» lângă «campanie/afacere» — pereche de recitit: poate fi calc după «run a campaign/business»; nu e verdict",
+      "verb_stem": ["ruleaz", "rulez", "rulam", "rulai", "rulau", "rulat", "ruland"],
+      "verb_contexte": [
+        {
+          "stem": "rula",
+          "contexte": ["a", "sa", "(?:pot|poti|putem|puteti|poate)", "(?:voi|vei|va|vom|veti|vor)", "trebuie(?:\\s+sa)?", "ar(?:\\s+trebui)?(?:\\s+sa)?"]
+        }
+      ],
+      "obiect_stem": ["campani", "afacer"],
+      "sugestie": "de recitit în context: «a rula» lângă campanie/afacere poate fi calc (alternativă uzuală: a derula / a conduce); nu e verdict"
+    },
+    {
+      "id": "lovi-obiectiv",
+      "descriere": "«a lovi» lângă «obiectiv/țintă» — pereche de recitit: poate fi calc după «hit a target/goal»; nu e verdict",
+      "verb_stem": ["lovesc", "lovest", "lovea", "lovim", "lovit", "lovind"],
+      "verb_contexte": [
+        {
+          "stem": "lovi",
+          "contexte": ["a", "sa", "(?:pot|poti|putem|puteti|poate)", "(?:voi|vei|va|vom|veti|vor)", "trebuie(?:\\s+sa)?", "ar(?:\\s+trebui)?(?:\\s+sa)?"]
+        }
+      ],
+      "obiect_stem": ["obiectiv", "tinta", "tinte"],
+      "exceptii_verb": ["lovitur\\w*"],
+      "exceptii_obiect": ["obiectivitat\\w*"],
+      "sugestie": "de recitit în context: «a lovi» lângă obiectiv/țintă poate fi calc (alternativă uzuală: a atinge); nu e verdict"
+    },
+    {
+      "id": "livra-valoare",
+      "descriere": "«a livra» lângă «valoare» — pereche de recitit: poate fi calc după «deliver value»; nu e verdict",
+      "verb_stem": ["livreaz", "livrez", "livram", "livrai", "livrau", "livrat", "livrand"],
+      "verb_contexte": [
+        {
+          "stem": "livra",
+          "contexte": ["a", "sa", "(?:pot|poti|putem|puteti|poate)", "(?:voi|vei|va|vom|veti|vor)", "trebuie(?:\\s+sa)?", "ar(?:\\s+trebui)?(?:\\s+sa)?"]
+        }
+      ],
+      "obiect_stem": ["valoar", "valori"],
+      "exceptii_obiect": ["valoare declarata", "valoare ramburs", "valoare minima", "valori mobiliare", "valorific\\w*"],
+      "sugestie": "de recitit în context: «a livra» lângă valoare poate fi calc (alternativă uzuală: a aduce valoare / a da rezultate); nu e verdict"
+    },
+    {
+      "id": "construi-incredere",
+      "descriere": "«a construi» lângă «încredere» — pereche de recitit: poate fi calc după «build trust»; nu e verdict",
+      "verb_stem": ["construies", "construia", "construim", "construit", "construind"],
+      "verb_contexte": [
+        {
+          "stem": "construi",
+          "contexte": ["a", "sa", "(?:pot|poti|putem|puteti|poate)", "(?:voi|vei|va|vom|veti|vor)", "trebuie(?:\\s+sa)?", "ar(?:\\s+trebui)?(?:\\s+sa)?"]
+        }
+      ],
+      "obiect_stem": ["incred"],
+      "sugestie": "de recitit în context: «a construi» lângă încredere poate fi calc (alternativă uzuală: a câștiga încrederea); nu e verdict"
     }
   ]
 }

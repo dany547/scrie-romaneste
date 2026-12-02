@@ -225,6 +225,7 @@ scrie-romaneste/
 │   ├── limba/
 │   │   ├── anti-tipare-ai.md       # AI clichés with replacements + thresholds
 │   │   ├── exemple-voce.md         # Annotated before/after rewrites, by register
+│   │   ├── verbe-potrivite.md      # Actionable verb selection, collocations & register guide
 │   │   ├── revizie-contextuala.md   # Sentence-by-sentence sense pass: verdict + evidence
 │   │   ├── human-voice-validator.md # Separate voice audit: A–J categories, score, blockers
 │   │   ├── cli-verificare.md        # Detailed CLI manual; load before advanced or per-script use
@@ -325,14 +326,19 @@ Patterns cover inflected forms, not just dictionary forms.
 ### Collocation review (opt-in)
 
 `check-calcuri.py` flags verb–object pairs from a small static registry
-(`references/limba/calcuri.json`; currently one rule: forms of "a frâna" near
-forms of "încărcare", in the same sentence, within a bounded word window —
-`--fereastra N` or `--fereastra=N`, default 10; `--registry PATH` or
-`--registry=PATH` swaps the registry). Matching ignores diacritics and case.
-The ambiguous form "frâna" counts as a verb only with an infinitive/future/modal
-marker right before it ("a frâna", "pot frâna"); the noun and the markerless
-imperfect stay silent, as do legitimate registry exceptions (braking-system
-compounds, the charger noun) and "încărcătură" (the cargo, not the process).
+(`references/limba/calcuri.json`; covers common calque collocations such as
+"a frâna" + "încărcare", "a face" + "decizie", "a salva/cheltui" + "timp",
+"a plăti" + "atenție", "a rula" + "campanie/afacere", "a lovi" + "obiectiv/țintă",
+"a livra" + "valoare" and "a construi" + "încredere", in the same sentence, within
+a bounded word window — `--fereastra N` or `--fereastra=N`, default 10;
+`--registry PATH` or `--registry=PATH` swaps the registry). Matching ignores
+diacritics and case. Ambiguous verb forms ("frâna", "salva", "cheltui", "plăti",
+"rula", "lovi", "livra", "construi", "facă") count as a verb only with an
+infinitive/future/modal/subjunctive marker right before them ("a frâna",
+"pot frâna", "să facă"); the noun and the markerless imperfect stay silent, as
+do legitimate registry exceptions (braking-system compounds, the charger noun,
+"timpuriu", "plătitor", "lovitură", "valorifica") and "încărcătură" (the cargo,
+not the process).
 Physical braking near "încărcare" ("Camionul frânează la rampa de încărcare")
 is a documented false positive: it gets flagged with a neutral message — review
 prompt only, no calque or website presumed. The object stem also matches the participial adjective "încărcat", so a
@@ -400,6 +406,7 @@ A commit on `main` whose subject is `vX.Y.Z: summary` is a release. A pre-releas
 
 ## Version
 
+- **v0.15.1** — Practical verb-selection guide and expanded verb–object collocations in `calcuri.json`. New `references/limba/verbe-potrivite.md` guides agents preventively at `CONTRACT`/`DRAFT` and during contextual revision: concrete mechanism verbs over umbrella verbs (*asigură, oferă, realizează, efectuează*), English-calqued verb–object collocations, verb register aligned to the voice profile (`direct`/`cald`/`colocvial` vs. `publicistic`/`tehnic`), prepositional/case government, chained gerunds, and repetitive *va* future. `SKILL.md`, `references/limba/scris-eficient.md`, and `references/limba/revizie-contextuala.md` wire the guide into the workflow while keeping `verifica.py`, report formats, and the /13 score unchanged. `references/limba/calcuri.json` grows from 1 to 9 verb–object rules for `check-calcuri.py` (`face-decizie`, `salva-timp`, `cheltui-timp`, `plati-atentie`, `rula-campanie`, `lovi-obiectiv`, `livra-valoare`, `construi-incredere`), with explicit exceptions for legitimate phrasing and control tests. 370 tests.
 - **v0.15.0** — Field-level editorial review and HTML/Gutenberg preflight. Contextual revision is now required at field level before delivering articles and online pages: SEO title, H1, meta description, a separate excerpt when applicable, and every H2/H3 are read as a snippet/outline and against the section's actual promise and the reader's decision, with a fresh-context reviewer where the host supports and permits it, otherwise a declared self-review; the reviewer never edits raw markup, and metadata/headings get a short path of their own. The new `scripts/check-markup.py` runs a read-only offline preflight on HTML and Gutenberg block markup (`--mode page|fragment|wp-body`): a single H1, heading-level skips, `wp:`/`/wp:` marker pairing (including markers left open at EOF), attributes that must be a valid JSON object, and the projected text that `verifica.py --fara-seo` runs on separately from the metadata. The report is JSON on stdout, exit 1 means findings; it does not validate rendering and does not replace a test in the target editor. `references/seo/markup.md` separates offline preflight from WordPress verification (preview → save → reopen in an authorized disposable environment, never production), requires an explicit `gutenberg_compatibility: unverified` status until that test happens, and protects attributes, anchors, links and blocks during edits. `SKILL.md` is rewritten shorter, with the minimal recipe up front; `verifica.py`, the report format and the /13 score are unchanged. 369 tests.
 - **v0.14.1** — Age test for platform limits: `platforme.md` must carry a verification date in its header, and past 6 months the test warns (does not fail). 355 tests.
 - **v0.14.0** — Audit on small-model text and a new social-media layer. The audit showed that text from three cheap models passed with `PASS` despite missing diacritics, code leftovers and chat reflexes. New detectors in `check-tipare.py`: `diacritice_lipsa` (per paragraph, no lexicon: share of words with diacritics and forms that do not exist without them), `rest_cod` (code, HTML and template variables in prose), `engagement_bait` (artificial interaction requests, `minor`), and an extended `artefact_chatbot` for chat openers and closers. `check-human-voice.py` gains `testat_pe_mine` (unconfirmed personal-testing claim, no context exemption). `check-cuvinte.py` no longer checks hashtags as words. Meta correction: primary text 150 and headline 27 characters per the official guide read on 2026-11-05; the 125/40/25 figures have no current official source and the description has no recommendation. The `check-reclame.py` parser no longer treats a hashtag line as a heading and checks `Description:` under a Meta heading. New references: `references/social/` (`README.md`, `organic.md`, `blog-personal.md`) with limits from official sources only and the rest marked "unverified"; `platforme.md` adds Performance Max and TikTok (official CTAs, text limits unverified); `voce.md` adds native ads. `anti-tipare-ai.md` §K covers literary reflexes of small models; the DRAFT step now asks for chunked writing. `docs/audit-modele/` keeps findings, plans and reviews. 354 tests. A TikTok mode in `check-reclame.py` and a hashtag-diacritics detector were deliberately deferred (no official limits; false positives on `#romania`).
