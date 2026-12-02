@@ -21,7 +21,7 @@
     {
       "id": "face-decizie",
       "descriere": "«a face» lângă «decizie» — pereche de recitit: poate fi calc (alternativă: a lua o decizie) sau construcție legitimă; nu e verdict",
-      "verb_stem": ["face", "facem", "faceti", "facut", "facand"],
+      "verb_stem": ["fac", "faci", "face", "facem", "faceti", "facut", "facand"],
       "verb_contexte": [
         {
           "stem": "faca",
@@ -29,7 +29,7 @@
         }
       ],
       "obiect_stem": ["decizi"],
-      "exceptii_verb": ["facere\\w*"],
+      "exceptii_verb": ["facere\\w*", "facult\\w*", "factur\\w*", "facilit\\w*", "factor\\w*"],
       "sugestie": "de recitit în context: «a face» lângă decizie poate fi calc (alternativă uzuală: a lua o decizie); nu e verdict"
     },
     {
@@ -128,6 +128,7 @@
         }
       ],
       "obiect_stem": ["incred"],
+      "exceptii_obiect": ["incredibil\\w*"],
       "sugestie": "de recitit în context: «a construi» lângă încredere poate fi calc (alternativă uzuală: a câștiga încrederea); nu e verdict"
     }
   ]
