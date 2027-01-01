@@ -174,6 +174,18 @@ Word" e greșit; e **reprezentări vectoriale ale cuvintelor**. Codul, identific
 
 ---
 
+## calc_discutabil
+
+Formulare care poate suna a traducere din engleză, dar nu e greșită în orice
+context. Semnal `minor`, în afara `scor_automat` — o recitire în context, nu o
+corecție automată.
+
+- **„este despre"** — poate rămâne în propoziții simple și firești („Cartea
+  este despre război."). Dacă sună greoi sau calchiat în frază, alternative
+  bune sunt „vorbește despre" sau „tratează".
+
+---
+
 ## regim_prepozitional
 
 Prepoziția schimbă sensul verbului, iar traducerea o alege pe cea probabilă
@@ -382,9 +394,10 @@ clară bate eleganța confuză.
 - Zecimale cu virgulă: **12,5%**, nu 12.5%. Mii cu punct sau spațiu: 1.200 lei.
 - Fără majuscule la fiecare cuvânt din titlu — asta e regulă englezească. În
   română, majusculă doar la primul cuvânt și la nume proprii.
-- Linia de pauză nu se pune la fiecare inflexiune. Două perechi în același
-  paragraf înseamnă că frazele trebuie sparte. Pentru liniuța singulară repetată
-  din frază în frază, vezi `punctuatie_carja` mai jos.
+- Linia de pauză nu se pune la fiecare inflexiune. Cel mult o inciză (liniuță
+  singulară sau pereche) pe paragraf; peste asta, frazele trebuie sparte.
+  Pentru liniuța singulară repetată din frază în frază, vezi `punctuatie_carja`
+  mai jos.
 - Virgula nu se pune automat după fiecare conector, și niciodată între subiect și
   predicat, oricât de lung ar fi subiectul.
 
@@ -399,11 +412,12 @@ gâfâie.
 
 - **Același gest, două caractere.** `—` (linia de pauză) și `-` cu spații în jur
   se numără împreună, fiindcă amândouă au și întrebuințări legitime. En-dash-ul
-  `–` nu: el se scoate întotdeauna, vezi `liniuta_engleza` mai jos.
+  `–` se tratează separat (după convenția acestui skill, se înlocuiește mereu —
+  vezi `liniuta_engleza` mai jos).
 - **Corecția** e aproape mereu o virgulă sau un punct: „Puterea se calculează după
   suprafață — nu după cât de mare e casa" → „Puterea se calculează după suprafață,
-  nu după cât de mare e casa." Linia de pauză rămâne legitimă o dată pe paragraf,
-  când chiar rupe fraza.
+  nu după cât de mare e casa." Cel mult o inciză (liniuță singulară sau pereche)
+  rămâne legitimă pe paragraf, când chiar rupe fraza.
 - **Ce nu e tipar**, niciodată: linia de dialog la început de replică („— Iar
   întârzie, a zis femeia") — obligatorie în proza românească; marcatorul de listă;
   intervalul numeric scris cu spații („10 - 12 zile"); cuvântul compus
@@ -416,18 +430,17 @@ gâfâie.
 
 ## liniuta_engleza
 
-`–` (en-dash, U+2013) nu are nicio întrebuințare în norma românească. Singura
-regulă absolută din zona de punctuație: se scoate la orice apariție.
+Prin convenția acestui skill, pentru un stil consecvent, `–` (en-dash, U+2013)
+se înlocuiește la orice apariție: un singur set de semne în tot textul.
 
 - **Ce se pune în loc:** cratimă în compuse și în intervale — „10-12 zile",
   „1990-2000", „prim-ministru"; linie de pauză `—` în incize și în dialog.
 - **De unde vine:** convenția tipografică engleză, care rezervă en-dash-ul pentru
   intervale, și autocorectura editorului, care înlocuiește cratima cu en-dash
-  între cifre. Ambele sunt reflexe de altă limbă, nu decizii de scriitor.
-- **De ce nu are prag**, spre deosebire de `—` și `-`: acelea sunt semne
-  românești folosite prea des, deci se judecă pe frecvență. En-dash-ul e semn
-  străin, deci una singură e deja una în plus. Severitate `important`, în afara
-  `scor_automat`.
+  între cifre.
+- **De ce nu are prag**, spre deosebire de `—` și `-`: acelea se judecă pe
+  frecvență, în timp ce en-dash-ul intră accidental și sparge consecvența.
+  Severitate `important`, în afara `scor_automat`.
 
 ---
 

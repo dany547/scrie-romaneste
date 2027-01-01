@@ -55,7 +55,6 @@ import _comun
 CV_UNIFORM = 0.16          # sub -> suspect de uniform
 CV_VARIAT = 0.22           # peste -> variație de tip uman
 DEV_UNIFORM = 3.5          # cuvinte/frază
-DEV_VARIATA = 4.8
 
 # Încredere scăzută — euristică fără sursă metodologică.
 BANDA = (15, 28)
@@ -203,7 +202,13 @@ def main():
         print(__doc__)
         return 0
 
-    sursa = argv[0]
+    sursa, simple, _, eroare = _comun.parseaza_argumente(argv, {"--scor"})
+    if eroare:
+        print(f"eroare: {eroare}", file=sys.stderr)
+        return 2
+    if sursa is None:
+        print("eroare: lipsește fișierul de verificat", file=sys.stderr)
+        return 2
     try:
         text = _comun.citeste_intrare(sursa)
     except (OSError, UnicodeDecodeError) as e:
@@ -218,7 +223,7 @@ def main():
     gasite = semnale(a)
     scor = calculeaza_scor(gasite)
 
-    if "--scor" in argv:
+    if "--scor" in simple:
         print(f"scor_automat={scor}/3 " +
               (f"({', '.join(n for n, _, _ in gasite)})" if gasite
                else "(niciun semnal)"))

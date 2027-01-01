@@ -181,46 +181,31 @@ def main():
         print(__doc__)
         return 0
 
-    # Fișierul e primul argument pozițional; „-” e stdin chiar dacă începe cu „-”.
-    # Ordinea optiuni/fișier nu contează, dar valorile optiunilor cu argument
-    # (--prag, --platform, --brand) nu e fișier.
-    sursa = None
-    optiuni_cu_valoare = ("--prag", "--platform", "--brand")
-    for i, arg in enumerate(argv):
-        if arg in optiuni_cu_valoare or (i > 0 and argv[i - 1] in optiuni_cu_valoare):
-            continue
-        if arg == "-" or not arg.startswith("-"):
-            sursa = arg
-            break
+    sursa, simple, valori, eroare = _comun.parseaza_argumente(
+        argv,
+        {"--fara-seo", "--scor", "--json", "--human-voice", "--reclame"},
+        {"--prag", "--platform", "--brand"})
+    if eroare:
+        print(f"eroare: {eroare}", file=sys.stderr)
+        return 2
     if sursa is None:
         print("eroare: lipsește fișierul de verificat", file=sys.stderr)
         return 2
     prag = _comun.PRAG_DENSITATE_IMPLICIT
-    if "--prag" in argv:
+    if "--prag" in valori:
         try:
-            prag = float(argv[argv.index("--prag") + 1])
-        except (IndexError, ValueError):
+            prag = float(valori["--prag"])
+        except ValueError:
             print("eroare: --prag cere un număr", file=sys.stderr)
             return 2
     platforma = None
-    if "--platform" in argv:
-        try:
-            platforma = argv[argv.index("--platform") + 1].lower()
-        except IndexError:
-            print("eroare: --platform cere o valoare (google sau meta)",
-                  file=sys.stderr)
-            return 2
+    if "--platform" in valori:
+        platforma = valori["--platform"].lower()
         if platforma not in ("google", "meta"):
             print("eroare: --platform acceptă doar google sau meta",
                   file=sys.stderr)
             return 2
-    brand = None
-    if "--brand" in argv:
-        try:
-            brand = argv[argv.index("--brand") + 1]
-        except IndexError:
-            print("eroare: --brand cere o valoare", file=sys.stderr)
-            return 2
+    brand = valori.get("--brand")
 
     try:
         text = _comun.citeste_intrare(sursa)
@@ -228,14 +213,14 @@ def main():
         print(f"eroare: {e}", file=sys.stderr)
         return 2
 
-    rez = analizeaza_tot(text, prag, cu_seo="--fara-seo" not in argv,
-                         cu_human_voice="--human-voice" in argv,
-                         cu_reclame="--reclame" in argv, platforma=platforma,
+    rez = analizeaza_tot(text, prag, cu_seo="--fara-seo" not in simple,
+                         cu_human_voice="--human-voice" in simple,
+                         cu_reclame="--reclame" in simple, platforma=platforma,
                          brand=brand)
 
-    if "--json" in argv:
+    if "--json" in simple:
         print(json.dumps(ca_json(rez), ensure_ascii=False, indent=1))
-    elif "--scor" in argv:
+    elif "--scor" in simple:
         print(linie_scor(rez))
         if rez["human_voice"]:
             human_voice.tipareste(rez["human_voice"], detalii=False)

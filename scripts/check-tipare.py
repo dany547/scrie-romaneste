@@ -159,7 +159,9 @@ CATEGORII = {
         (r"\binsight-?uri\b", "mereu", "concluzii / observații"),
         (adj("actionabil"), "mereu", "concret / aplicabil"),
         (r"\ba performa\b", "mereu", "a funcționa / a da rezultate"),
-        # calc consacrat de normă ca „de evitat”: „filmul este despre…”
+    ]),
+    # Calc discutabil (nu eroare): „filmul este despre…” — minor, fără scor.
+    "calc_discutabil": ("minor", [
         (r"\b(e|este|era|sunt|sunteti|fiind|vor fi) despre\b", "mereu",
          "vorbește despre / are ca subiect / tratează tema"),
     ]),
@@ -446,7 +448,10 @@ LUNI = {"ianuarie", "februarie", "martie", "aprilie", "mai", "iunie", "iulie",
         "august", "septembrie", "octombrie", "noiembrie", "decembrie"}
 EXCEPTII_NUMERAL = {"de", "sau", "ori", "si", "respectiv", "mai", "pana",
                     "la", "in", "cu", "pe", "din", "dintre", "prin", "spre",
-                    "catre", "iar", "ca", "ce", "nu", "a"}
+                    "catre", "iar", "ca", "ce", "nu", "a",
+                    "le", "o", "i", "ii", "ne", "va", "vi", "mi", "ti",
+                    "il", "l", "se", "s", "te", "ma", "au", "am", "ai",
+                    "are", "este", "e", "sunt", "era", "erau"}
 
 
 def detecteaza_numerale_fara_de(text):

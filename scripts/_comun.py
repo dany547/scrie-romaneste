@@ -285,6 +285,42 @@ def citeste_intrare(sursa):
         raise OSError(f"intrarea nu e UTF-8 valid ({sursa}): {e}") from e
 
 
+def parseaza_argumente(argv, flaguri_simple=(), flaguri_cu_valoare=()):
+    """Parsează argv după flagurile simple și cele cu valoare.
+
+    Întoarce (sursa, flaguri_simple_gasite, valori, eroare|None). Sursa e
+    primul argument pozițional (inclusiv „-"), indiferent de ordine; opțiunile
+    necunoscute, cele cu valoare lipsă și argumentele poziționale în plus dau
+    eroare. Nu tipărește nimic — apelantul formatează mesajul și exit 2.
+    """
+    simple = set(flaguri_simple)
+    cu_valoare = set(flaguri_cu_valoare)
+    simple_gasite = set()
+    valori = {}
+    sursa = None
+    i = 0
+    while i < len(argv):
+        arg = argv[i]
+        if arg in simple:
+            simple_gasite.add(arg)
+            i += 1
+        elif arg in cu_valoare:
+            urmator = argv[i + 1] if i + 1 < len(argv) else None
+            if (urmator is None or urmator in simple or urmator in cu_valoare
+                    or urmator.startswith("--")):
+                return sursa, simple_gasite, valori, f"optiunea {arg} cere o valoare"
+            valori[arg] = urmator
+            i += 2
+        elif arg != "-" and arg.startswith("-"):
+            return sursa, simple_gasite, valori, f"optiune necunoscuta: {arg}"
+        else:
+            if sursa is not None:
+                return sursa, simple_gasite, valori, f"prea multe argumente: {arg}"
+            sursa = arg
+            i += 1
+    return sursa, simple_gasite, valori, None
+
+
 def ruleaza_cli(doc, argv, categorii, categorii_original, calculeaza_scor,
                 scor_maxim, eticheta, nota_scor=None, detectoare_extra=None):
     """main() comun pentru scripturile bazate pe categorii de tipare."""
@@ -292,16 +328,23 @@ def ruleaza_cli(doc, argv, categorii, categorii_original, calculeaza_scor,
         print(doc)
         return 0
 
-    sursa = argv[0]
+    sursa, simple, valori, eroare = parseaza_argumente(
+        argv, {"--tot", "--scor"}, {"--prag"})
+    if eroare:
+        print(f"eroare: {eroare}", file=sys.stderr)
+        return 2
+    if sursa is None:
+        print("eroare: lipsește fișierul de verificat", file=sys.stderr)
+        return 2
     prag = PRAG_DENSITATE_IMPLICIT
-    if "--prag" in argv:
+    if "--prag" in valori:
         try:
-            prag = float(argv[argv.index("--prag") + 1])
-        except (IndexError, ValueError):
+            prag = float(valori["--prag"])
+        except ValueError:
             print("eroare: --prag cere un număr", file=sys.stderr)
             return 2
-    arata_tot = "--tot" in argv
-    doar_scor = "--scor" in argv
+    arata_tot = "--tot" in simple
+    doar_scor = "--scor" in simple
 
     try:
         text = citeste_intrare(sursa)

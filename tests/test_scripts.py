@@ -71,6 +71,17 @@ class TestTipare(unittest.TestCase):
         self.assertEqual(iesire.count("vocabular_corporatist"), 3,
                          f"nu a prins toate formele:\n{iesire}")
 
+    def test_este_despre_e_calc_discutabil_minor_fara_scor(self):
+        cod, iesire = ruleaza_stdin("check-tipare.py",
+                                    "Cartea este despre război.")
+        self.assertEqual(cod, 0, f"calc discutabil nu trebuie să oprească: {iesire}")
+        self.assertIn("minor|calc_discutabil|", iesire)
+        self.assertNotIn("romgleza", iesire)
+        cod, iesire = ruleaza_stdin_cu_flags("check-tipare.py",
+                                             "Cartea este despre război.", "--scor")
+        self.assertEqual(cod, 0)
+        self.assertIn("scor_automat=0/6", iesire)
+
     def test_o_aparitie_izolata_nu_declanseaza_prag(self):
         """Un singur 'de asemenea' intr-un text lung nu e un tipar."""
         text = ("De asemenea, am plecat. " + "Vremea era buna si drumul lung. " * 60)
@@ -540,6 +551,16 @@ class TestFormeNonnormative(unittest.TestCase):
         self.assertEqual(cod, 1)
         self.assertIn("numeral_fara_de", iesire)
 
+    def test_exceptiile_numerale_prin_pronume_si_auxiliare(self):
+        cod, iesire = ruleaza_stdin(
+            "check-tipare.py", "Restul de 80 le trimitem luni.")
+        self.assertEqual(cod, 0, f"pronume neaccentuat semnalat: {iesire}")
+        for text in ("Am văzut 80 cazuri.", "Au venit 80 oameni.",
+                     "Sunt 80 ani de atunci.", "Am cumpărat 80 lei."):
+            cod, iesire = ruleaza_stdin("check-tipare.py", text)
+            self.assertEqual(cod, 1, f"{text!r} nu a fost semnalat")
+            self.assertIn("numeral_fara_de", iesire)
+
     def test_numerele_legitime_raman_tacute(self):
         for text in ("Am 20 de ani.", "Pe 30 iunie am plecat.",
                      "În 1990 românii au votat.", "Am 5 lei.",
@@ -625,6 +646,8 @@ class TestReclame(unittest.TestCase):
             "check-reclame.py", "H1: " + "x" * 31 + "\nD1: " + "y" * 91)
         self.assertEqual(cod, 1)
         self.assertEqual(iesire.count("limita_caractere"), 2)
+        self.assertIn("critic|limita_caractere", iesire)
+        self.assertNotIn("important|limita_caractere", iesire)
 
     def test_limitele_la_limita_trec(self):
         cod, iesire = ruleaza_stdin(
@@ -663,8 +686,19 @@ class TestReclame(unittest.TestCase):
     def test_description_sub_heading_meta_se_verifica_ca_meta(self):
         text = "# Campanie Meta\n\nText: Cafea.\nDescription: " + "z" * 300
         cod, iesire = ruleaza_stdin("check-reclame.py", text)
-        self.assertIn("limita_caractere", iesire)
+        self.assertIn("important|limita_caractere", iesire)
         self.assertIn("maximul Meta", iesire)
+        self.assertIn("limita neverificata oficial", iesire)
+
+    def test_plafoanele_meta_sunt_important_si_neverificate(self):
+        for text in ("Text: " + "x" * 2201,
+                     "Titlu: " + "x" * 256,
+                     "Descriere: " + "x" * 256):
+            cod, iesire = ruleaza_stdin("check-reclame.py", text)
+            self.assertEqual(cod, 1, text[:20])
+            self.assertIn("important|limita_caractere", iesire)
+            self.assertIn("limita neverificata oficial", iesire)
+            self.assertNotIn("critic|limita_caractere", iesire)
 
     def test_limitele_recomandate_meta(self):
         cod, iesire = ruleaza_stdin(
@@ -1001,13 +1035,66 @@ class TestVerifica(unittest.TestCase):
         `eroare:`, nu IndexError + traceback. În verifica.py (toate trei)
         și check-reclame.py (flag-urile lui cu valoare)."""
         cazuri = ([("verifica.py", f) for f in ("--platform", "--brand", "--prag")] +
-                  [("check-reclame.py", f) for f in ("--platform", "--brand")])
+                  [("check-reclame.py", f) for f in ("--platform", "--brand")] +
+                  [("check-tipare.py", "--prag"),
+                   ("check-modelisme.py", "--prag")])
         for script, flag in cazuri:
             cod, stdout, stderr = ruleaza_tot(script, "-", flag, text="Text scurt.")
             self.assertEqual(cod, 2,
                              f"{script} {flag}: stdout:\n{stdout}\nstderr:\n{stderr}")
             self.assertIn("eroare", stderr, f"{script} {flag}")
             self.assertNotIn("Traceback", stdout + stderr, f"{script} {flag}")
+
+    def test_flag_necunoscut_da_exit_2_si_mesaj_exact(self):
+        scripturi = ("verifica.py", "check-tipare.py", "check-modelisme.py",
+                     "check-ritm.py", "check-seo.py", "check-human-voice.py",
+                     "check-reclame.py")
+        for script in scripturi:
+            for argumente in (("-", "--x"), ("--x", "-")):
+                cod, stdout, stderr = ruleaza_tot(
+                    script, *argumente, text="Text scurt.")
+                self.assertEqual(cod, 2,
+                                 f"{script} {argumente}: stdout:\n{stdout}\nstderr:\n{stderr}")
+                self.assertIn("eroare: optiune necunoscuta: --x", stderr, script)
+
+    def test_argument_pozitional_in_plus_da_exit_2(self):
+        for script in ("verifica.py", "check-tipare.py", "check-modelisme.py",
+                       "check-ritm.py", "check-seo.py", "check-human-voice.py",
+                       "check-reclame.py"):
+            cod, stdout, stderr = ruleaza_tot(script, "-", "alt.md", text="Text scurt.")
+            self.assertEqual(cod, 2,
+                             f"{script}: stdout:\n{stdout}\nstderr:\n{stderr}")
+            self.assertIn("eroare", stderr, script)
+
+    def test_optiunile_pot_sta_inaintea_fisierului(self):
+        cazuri = (
+            ("verifica.py", ("--fara-seo", "--scor", "-"), "Text scurt."),
+            ("check-tipare.py", ("--scor", "-"), "Text scurt."),
+            ("check-modelisme.py", ("--scor", "-"), "Text scurt."),
+            ("check-ritm.py", ("--scor", "-"), "Text scurt."),
+            ("check-seo.py", ("-",), "# Titlu\n\nUn text scurt."),
+            ("check-human-voice.py", ("--json", "-"), "Text scurt."),
+            ("check-reclame.py", ("--platform", "meta", "-"), "Text: Cafea."),
+        )
+        for script, argumente, text in cazuri:
+            cod, stdout, stderr = ruleaza_tot(script, *argumente, text=text)
+            self.assertNotEqual(cod, 2,
+                                f"{script} {argumente}: stdout:\n{stdout}\nstderr:\n{stderr}")
+
+    def test_cod_mort_nefolosit_eliminat(self):
+        ritm = (SCRIPTS / "check-ritm.py").read_text(encoding="utf-8")
+        reclame = (SCRIPTS / "check-reclame.py").read_text(encoding="utf-8")
+        self.assertNotIn("DEV_VARIATA", ritm)
+        self.assertNotIn("ORDINE =", reclame)
+
+    def test_construieste_lexicon_flag_fara_valoare_da_exit_2(self):
+        for flag in ("--unmunch", "--out"):
+            cod, stdout, stderr = ruleaza_tot(
+                "construieste-lexicon.py", "dummy.dic", "dummy.aff", flag)
+            self.assertEqual(cod, 2, f"{flag}: stdout:\n{stdout}\nstderr:\n{stderr}")
+            self.assertIn("eroare", stderr, flag)
+            self.assertIn(flag, stderr, flag)
+            self.assertNotIn("Traceback", stdout + stderr, flag)
 
 
 class TestHumanVoice(unittest.TestCase):
@@ -1055,6 +1142,24 @@ class TestHumanVoice(unittest.TestCase):
         self.assertIn("CONTAMINATION_FOUND=YES", iesire)
         self.assertIn("HUMAN_VOICE_BLOCKERS=contaminare,placeholder", iesire)
 
+    def test_prompt_si_rolurile_de_conversatie(self):
+        for text in ("Am primit un răspuns prompt de la service.",
+                     "System: Windows 11",
+                     "User: admin"):
+            cod, iesire = ruleaza_stdin("check-human-voice.py", text)
+            self.assertEqual(cod, 0, f"{text!r} semnalat greșit:\n{iesire}")
+            self.assertNotIn("|contaminare|", iesire, text)
+        for text in ("Prompt: scrie un email.",
+                     "Promptul de mai sus spune altceva.",
+                     "Promptul inițial rămâne valabil.",
+                     "Promptul tău nu se vede.",
+                     "System: You are a helpful assistant.",
+                     "System: ești un asistent util.",
+                     "User: bună\nSystem: Windows 11"):
+            cod, iesire = ruleaza_stdin("check-human-voice.py", text)
+            self.assertEqual(cod, 1, f"{text!r} neprins:\n{iesire}")
+            self.assertIn("|J|contaminare|", iesire, text)
+
     def test_verifica_pastreaza_scorul_si_adauga_human_voice_json(self):
         import json
         cod, iesire = ruleaza_stdin_cu_flags(
@@ -1077,7 +1182,7 @@ class TestHumanVoice(unittest.TestCase):
             "În esență, e simplu.": ("F", "concluzie_redundanta"),
             "Răspunsul se vede singur.": ("F", "concluzie_redundanta"),
             "Regretele devin scumpe.": ("B", "punchline"),
-            "Answear și Fashiondays au rămas în draft.": ("J", "contaminare"),
+            "Prompt: scrie un rezumat.": ("J", "contaminare"),
             '{"prompt": "rescrie"}': ("J", "contaminare"),
             "[PLACEHOLDER]": ("J", "placeholder"),
             "ACESTA ESTE UN TITLU CAPS.": ("J", "caps"),
@@ -1300,6 +1405,13 @@ class TestVechimeLimitePlatforme(unittest.TestCase):
                 "reverifică sursele oficiale și actualizează data",
                 stacklevel=1)
 
+    def test_platforme_documenteaza_plafoanele_meta_neverificate(self):
+        text = (RADACINA / "references" / "reclame" / "platforme.md").read_text(
+            encoding="utf-8")
+        self.assertIn("limita neverificata oficial", text)
+        self.assertIn("important", text)
+        self.assertIn("critic", text)
+
 
 class TestTrimiteriDocumentatie(unittest.TestCase):
     """Trimiterile din SKILL.md si references/ trebuie sa duca undeva.
@@ -1486,6 +1598,14 @@ class TestTrimiteriDocumentatie(unittest.TestCase):
         sectiune = sectiune.split("### Manual CLI", 1)[0]
         self.assertIn("`--sugestii`, exit 2", sectiune)
         self.assertIn("Hunspell sau dicționarul indisponibil/defect", sectiune)
+
+    def test_manualul_cli_documenteaza_exit2_flag_necunoscut_si_severitati(self):
+        manual = (RADACINA / "references/limba/cli-verificare.md").read_text(
+            encoding="utf-8")
+        self.assertIn("optiune necunoscuta", manual)
+        self.assertIn("calc_discutabil", manual)
+        self.assertIn("limita neverificata oficial", manual)
+        self.assertIn("important", manual)
 
     def test_exemplele_stdin_si_fisier_sunt_alternative_in_blocuri_separate(self):
         import re

@@ -37,14 +37,16 @@ import unicodedata
 
 import _comun
 
-# ---- Limite oficiale (verificate 2026-09-07; surse în platforme.md) --------
-# Google Responsive Search Ads
+# ---- Limite (surse și date în platforme.md) --------------------------------
+# Google Responsive Search Ads — limite hard verificate 2026-09-07
 GOOGLE_H = 30
 GOOGLE_D = 90
 GOOGLE_CALE = 15
 GOOGLE_H_MAX = 15
 GOOGLE_D_MAX = 4
-# Meta (Facebook/Instagram)
+# Meta (Facebook/Instagram) — recomandările verificate 2026-11-05; plafoanele
+# hard 2200/255/255 NU sunt verificate oficial (raportate ca `important`,
+# nu `critic`, cu mesajul „limita neverificata oficial")
 META_TEXT_REC = 150   # ads-guide Meta: „50-150 de caractere" (verificat 2026-11-05)
 META_TEXT_MAX = 2200
 META_TITLU_REC = 27   # ads-guide Meta: „27 de caractere" (verificat 2026-11-05)
@@ -223,23 +225,26 @@ def verifica_limite(element):
     else:
         if tip == "text_meta":
             if n > META_TEXT_MAX:
-                peste("limita_caractere", META_TEXT_MAX, "critic",
-                      f"maximul Meta este {META_TEXT_MAX}")
+                peste("limita_caractere", META_TEXT_MAX, "important",
+                      f"maximul Meta este {META_TEXT_MAX} — limita neverificata "
+                      "oficial; scurtează sau verifică în Ads Manager")
             elif n > META_TEXT_REC:
                 peste("text_peste_recomandat", META_TEXT_REC, "minor",
                       f"vizibil doar primele ~{META_TEXT_REC} de caractere, "
                       "pune ideea-cheie la început")
         elif tip == "titlu_meta":
             if n > META_TITLU_MAX:
-                peste("limita_caractere", META_TITLU_MAX, "critic",
-                      f"maximul Meta este {META_TITLU_MAX}")
+                peste("limita_caractere", META_TITLU_MAX, "important",
+                      f"maximul Meta este {META_TITLU_MAX} — limita neverificata "
+                      "oficial; scurtează sau verifică în Ads Manager")
             elif n > META_TITLU_REC:
                 peste("titlu_peste_recomandat", META_TITLU_REC, "minor",
                       "titlul e trunchiat vizual în feed")
         elif tip == "descriere_meta":
             if n > META_DESCRIERE_MAX:
-                peste("limita_caractere", META_DESCRIERE_MAX, "critic",
-                      f"maximul Meta este {META_DESCRIERE_MAX}")
+                peste("limita_caractere", META_DESCRIERE_MAX, "important",
+                      f"maximul Meta este {META_DESCRIERE_MAX} — limita neverificata "
+                      "oficial; scurtează sau verifică în Ads Manager")
             elif META_DESCRIERE_REC and n > META_DESCRIERE_REC:
                 peste("descriere_peste_recomandat", META_DESCRIERE_REC,
                       "minor", "descrierea apare doar pe unele plasamente, "
@@ -458,9 +463,6 @@ def analizeaza(text, platform_forta=None, brand=None):
             "platforme": platforme}
 
 
-ORDINE = {"critic": 0, "important": 1, "minor": 2}
-
-
 def tipareste(rez):
     if not rez["elemente"]:
         print("0 elemente de reclama detectate (fara etichete H1:/D1:/Text:/"
@@ -480,32 +482,22 @@ def main():
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)
         return 0
-    platforma = brand = None
-    sursa = None
-    i = 0
-    while i < len(argv):
-        arg = argv[i]
-        if arg in ("--platform", "--brand") and i + 1 >= len(argv):
-            print(f"eroare: {arg} cere o valoare", file=sys.stderr)
-            return 2
-        if arg == "--platform" and i + 1 < len(argv):
-            platforma = argv[i + 1].lower()
-            if platforma not in ("google", "meta"):
-                print("eroare: --platform acceptă doar google sau meta",
-                      file=sys.stderr)
-                return 2
-            i += 2
-            continue
-        if arg == "--brand" and i + 1 < len(argv):
-            brand = argv[i + 1]
-            i += 2
-            continue
-        if sursa is None and (arg == "-" or not arg.startswith("-")):
-            sursa = arg
-        i += 1
+    sursa, simple, valori, eroare = _comun.parseaza_argumente(
+        argv, {"--json"}, {"--platform", "--brand"})
+    if eroare:
+        print(f"eroare: {eroare}", file=sys.stderr)
+        return 2
     if sursa is None:
         print("eroare: lipsește fișierul de verificat", file=sys.stderr)
         return 2
+    platforma = None
+    if "--platform" in valori:
+        platforma = valori["--platform"].lower()
+        if platforma not in ("google", "meta"):
+            print("eroare: --platform acceptă doar google sau meta",
+                  file=sys.stderr)
+            return 2
+    brand = valori.get("--brand")
     try:
         text = _comun.citeste_intrare(sursa)
     except (OSError, UnicodeDecodeError) as error:
@@ -513,7 +505,7 @@ def main():
         return 2
 
     rez = analizeaza(text, platform_forta=platforma, brand=brand)
-    if "--json" in argv:
+    if "--json" in simple:
         print(json.dumps(rez, ensure_ascii=False, indent=1))
     else:
         tipareste(rez)

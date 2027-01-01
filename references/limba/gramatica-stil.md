@@ -11,8 +11,9 @@
 - Pentru a separa propozițiile subordonate complementare: „Știu că ai dreptate."
 - În cazul apozitiei: „Ion, vecinul meu, a plecat."
 - După vocativ oriunde ar sta în frază: „Bună ziua, domnule!" / „Domnule, bună ziua!"
-- Pentru a separa propozițiile incidente: „Mă rog, hai să vedem." / „E posibil, totuși, să nu vină."
-- Înainte și după intercalări („însă", „totuși", „de altfel", „mă rog", „din păcate", „se pare", „nu-i așa?"): „El, totuși, nu a venit."
+- Pentru a separa propozițiile incidente: „Mă rog, hai să vedem." / „De altfel, nu avem timp."
+- Înainte și după intercalări („de altfel", „mă rog", „din păcate", „se pare", „nu-i așa?"): „El, din păcate, nu a venit." („totuși", „deci", „poate" — doar opțional, pentru o pauză reală; „însă" în interiorul propoziției nu se izolează: „El însă nu a venit.")
+- După formula de adresare, urmată de text pe rând nou: „Stimate domn,"
 - După propoziția circumstanțială concesivă introdusă prin „deși/ cu toate că": „Deși am sunat, n-a răspuns."
 
 **NU se pune virgulă:**
@@ -22,15 +23,15 @@
 - Înaintea lui „și" (la coordonare simplă): „Merg la magazin și acasă" — NU virgulă
 - După„ ca și cum" (fără virgulă înainte de „cum"): „Se comportă ca și cum ar ști totul."
 
-**Excepție de la regula de NEizolare:**
-- NU se izolează prin virgule: totuși, poate, parcă, deci, însă (când sunt incidente)
-- DA se izolează: de altfel, mă rog, din păcate, se pare, nu-i așa?
+**Precizare privind izolarea:**
+- NU se izolează prin virgule: „însă" în interiorul propoziției („El însă nu a venit.")
+- Opțional (doar pentru o pauză reală; niciuna dintre variante nu e greșită): „totuși", „deci", „poate"
+- DA se izolează: „de altfel", „mă rog", „din păcate", „se pare", „nu-i așa?"
 
 ### 1.2 Două puncte
 
 - După enunțuri care introduc o enumerare: „Am văzut: o casă, un gard, doi copii."
 - Înaintea citatului direct: „A zis: „Merg acasă.""
-- După titlul de adresare: „Stimate domn: vă scriu pentru a..."
 - În replicile de dialog: „— Cum ești? — Bine."
 
 ### 1.3 Punctul și virgula
@@ -245,7 +246,7 @@ legitim).
 ## 5. Supinul
 
 - Se formează cu prepoziția „de/ la/ pentru" + participiul verbului: „de citit", „la reparat", „pentru citit"
-- Supinul exprimă scopul: „Merg la bibliotecă **pentru a citi**" = „Merg la bibliotecă **ca să citim**"
+- Supinul exprimă scopul: „Merg **la cules** de mere."
 - Supinul însoțește verbe ce exprimă ideea de necesitate: „Am de trimis o carte" / „Ce este de făcut?"
 - Exemplu stilistic: „Această mașină **e de nereparat**" (supin negativ)
 
@@ -331,7 +332,7 @@ Pleonasme frecvente de eliminat:
 
 - „a devia de la" — NU „a devia din"
 - „a face referire la" — NU „a face referire despre"
-- „a depinde de" — NU „a depinde de"
+- „a depinde de" — NU „a depinde pe" (după englezescul *depend on*)
 
 ### 9.5 Ortograme frecvent greșite
 
@@ -377,8 +378,9 @@ Pleonasme frecvente de eliminat:
 ## 12. Incidentele (cuvinte/construcții/propoziții inserate)
 
 - Se izolează prin virgule, paranteze sau linii de pauză: „De altfel, nu avem timp."
-- Incidentele principale: de altfel, mă rog, din păcate, se pare, nu-i așa?, așadar, adică
-- NU se izolează: totuși, poate, parcă, deci, însă (când funcționează ca adverbe de propoziție)
+- Incidentele principale (se izolează): de altfel, mă rog, din păcate, se pare, nu-i așa?, așadar, adică
+- NU se izolează: „însă" în interiorul propoziției („El însă nu a venit.")
+- Opțional (virgule doar când vrei o pauză reală; ambele forme sunt corecte): totuși, deci, poate
 
 ## 13. Stil — recomandări practice
 

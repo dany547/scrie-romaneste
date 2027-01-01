@@ -36,8 +36,9 @@ Ce s-a întâmplat: propoziția-copulă nu spunea nimic verificabil, așa că a 
 > **După:** Costă 4.000-7.000 de lei plus montajul, și diferența față de o
 > centrală clasică se întoarce în vreo cinci ani.
 
-Cifra e mai scurtă decât formula pe care o înlocuiește. Dacă n-o ai confirmată,
-nu o inventa — lasă `[DE COMPLETAT: preț]` și spune-i utilizatorului.
+Cifra e mai scurtă decât formula pe care o înlocuiește. Cifrele din „După" vin
+din articolul-sursă, nu sunt generate de model. Dacă nu ai cifra confirmată, nu o
+inventa — lasă `[DE COMPLETAT: preț]` și spune-i utilizatorului.
 
 ## 3. Introducere ceremonială → intrare în subiect
 

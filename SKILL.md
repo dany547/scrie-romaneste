@@ -48,14 +48,16 @@ Patru reguli de decizie, înaintea oricărei liste:
 3. Elimin-o dacă nu adaugă sens, dovadă, ritm sau relație cu cititorul.
 4. Nu transforma un semnal stilistic într-o corecție automată. Erorile certe se corectează; alegerile stilistice se recitesc în context.
 
-**Interzis** (liste și praguri în `references/limba/anti-tipare-ai.md`):
-- Tranziții mecanice („în concluzie”, „prin urmare”, „de asemenea”, „totodată”, „mai mult decât atât”, „pe de o parte... pe de altă parte”), introduceri formulaice („în lumea de astăzi”, „în era digitală”), umpluturi meta-text („este important de menționat că”, „merită subliniat”).
-- Adjective corporatiste („revoluționar”, „impresionant”, „abordare holistică”), cuantificări vagi („o serie de”, „o gamă largă de”), hedging gol („este posibil ca”, „s-ar putea ca” — dar **păstrează incertitudinea reală** când datele au limite).
-- Romgleză și calcuri („face sens” → „are sens”; „a adresa o problemă” → „a aborda”; „în termeni de” → „în ceea ce privește”).
-- „Capcana concluziei” (rezumat forțat la final), ritm monoton/paragrafe simetrice și **afirmații goale** fără agent sau mecanism (`anti-tipare-ai.md` §J; în text literar, redundanța poate fi stil).
-- Abuz de simboluri (`anti-tipare-ai.md` §I), liniuța-cârjă repetată (`tipare-ro.md`, `punctuatie_carja`; dialogul și intervalele rămân neatinse), bullet Unicode „•” și ornamente `§ ¶ † ‡`.
-- **En-dash `–`: niciodată.** Cratimă în compuse/intervale („10-12 zile”), linie de pauză `—` în incize (`liniuta_engleza`).
-- Clickbait de tabloid și titlu-șablon de agenție („Ghidul suprem”, „Tot ce trebuie să știi” — `references/seo/titluri.md`).
+**Erori și artefacte: se corectează** (`references/limba/anti-tipare-ai.md`, `tipare-ro.md`):
+- Romgleză/calcuri certe („face sens” → „are sens”; „a adresa o problemă” → „a aborda”; „în termeni de” → „în ceea ce privește”).
+- Fapte inventate (vezi **Obligatoriu**), reziduuri de chat, placeholdere, markup rămas (`artefact_chatbot`, `amprenta_unealta`).
+- Bullet „•”, ornamente `§ ¶ † ‡` (`anti-tipare-ai.md` §I), clickbait și titlu-șablon („Ghidul suprem”, „Tot ce trebuie să știi” — `references/seo/titluri.md`).
+- **En-dash `–` (convenția skill-ului):** cratimă în compuse/intervale („10-12 zile”), `—` în incize (`liniuta_engleza`, `important`).
+
+**Semnale de densitate: se recitesc, se taie când se adună sau nu adaugă sens** (`anti-tipare-ai.md`):
+- Tranziții mecanice („de asemenea”, „prin urmare”, „în concluzie”, „totodată”, „mai mult decât atât”, „pe de o parte... pe de altă parte” — un „de asemenea” izolat nu e eroare), introduceri formulaice („în lumea de astăzi”, „în era digitală”), meta-text („este important de menționat că”, „merită subliniat”).
+- Adjective corporatiste („revoluționar”, „impresionant”, „abordare holistică”), cuantificări vagi („o serie de”, „o gamă largă de”), hedging gol („este posibil ca”, „s-ar putea ca”; păstrează incertitudinea reală).
+- „Capcana concluziei”, ritm monoton/paragrafe simetrice, **afirmații goale** (`anti-tipare-ai.md` §J; în literar pot fi stil), abuz de simboluri și liniuța-cârjă (`tipare-ro.md`, `punctuatie_carja`; dialog/intervale rămân).
 
 **Obligatoriu**:
 - Diateza activă (`references/limba/gramatica-stil.md` §4), verbe concrete de mecanism și colocații firești potrivite profilului de voce (`references/limba/verbe-potrivite.md`), cititor concret (`references/limba/scris-eficient.md`) și diacritice cu virgulă (`ș`, `ț`), nu sedilă (`ş`, `ţ`).
@@ -70,7 +72,7 @@ Patru reguli de decizie, înaintea oricărei liste:
 Exemplu cap-coadă: `references/limba/flux-exemplu.md`.
 
 1. **LOAD** — stabilește modul, profilul de voce și ruta din tabel:
-   - **editare/rescriere scurtă**: `references/limba/anti-tipare-ai.md` la rescriere; nu încărca restul `references/` și nici manualul CLI.
+   - **editare/rescriere scurtă**: `references/limba/anti-tipare-ai.md` la rescriere; nu încărca restul `references/` nici CLI. La texte scurte non-online (email, mesaj, paragraf), ajunge citirea propoziție cu propoziție; `revizie-contextuala.md` e pentru articole/pagini online.
    - **audit**: rulează întâi `scripts/verifica.py` (pe HTML/Gutenberg, proiectează întâi via `references/seo/markup.md`), apoi încarcă referințe doar la nevoie.
    - **articol simplu / blog (implicit)**: `references/limba/anti-tipare-ai.md`, `references/limba/exemple-voce.md` (pentru voce vie), `references/limba/verbe-potrivite.md`, `titluri.md`, `flux-articol.md` și `revizie-contextuala.md`. Încarcă `grounding.md` **doar** la date comerciale/de business, iar `blog-keyword.md`, `core.md`, `geo.md` **doar** pe trigger separat. La **text pur literar**, sari peste partea SEO și protejează repetiția, ritmul și dialogul.
    - **reclame / social / markup / CLI avansat / doar metadate**: urmează direct rândul din tabel (`reclame/`, `social/`, `markup.md`, `cli-verificare.md`; pentru doar metadate/heading-uri, nu edita corpul).
@@ -78,7 +80,7 @@ Exemplu cap-coadă: `references/limba/flux-exemplu.md`.
 3. **CONTEXT** — la conținut comercial, adună datele reale după conținut (`CLAUDE.md`/`AGENTS.md`, proiect, pagină publicată, conversație); detalii în `references/seo/grounding.md`. Sari la text literar sau fără date de business.
 4. **DRAFT** — dintr-o trecere (`references/limba/scris-eficient.md` §1), cu verbe concrete de mecanism în locul verbelor-umbrelă (`verbe-potrivite.md`); pe text lung, pe bucăți cu `scripts/verifica.py` între ele (pe HTML/Gutenberg, proiectează întâi via `references/seo/markup.md`).
 5. **AUTOCORECȚIE** — rulează `scripts/verifica.py <fișier>` (pe HTML/Gutenberg, proiectează **întâi** via `references/seo/markup.md` și rulează `verifica.py --fara-seo` pe proiecții; combină `--human-voice` unde e util; `--fara-seo` pentru non-online/literar; `--reclame` pentru anunțuri `H1:`/`D1:`/`Text:`/`Titlu:`). Verifică titlul, meta și excerptul separat lângă corp. Aplică `→` cu acord și topică; citește `human-voice` în context (blochează doar garbage, contaminare, placeholder-e).
-   Apoi `references/limba/revizie-contextuala.md`: propoziție cu propoziție + **revizia obligatorie pe câmpuri** înainte de livrarea articolelor/paginilor online (SEO title, H1, meta, excerpt separat dacă se aplică, fiecare H2/H3 — snippet/outline, apoi față de secțiunea reală și decizia cititorului; verdict per câmp, citat/motiv/înlocuire minimă cu dovezi; textul bun rămâne neatins). Pe text persuasiv, testul §J din `anti-tipare-ai.md`.
+   Apoi, la articole/pagini online, `references/limba/revizie-contextuala.md`: propoziție cu propoziție + **revizia obligatorie pe câmpuri** (SEO title, H1, meta, excerpt, fiecare H2/H3 — snippet/outline față de secțiune și decizia cititorului; verdict, citat/motiv/înlocuire minimă cu dovezi; textul bun rămâne neatins). La texte scurte non-online, citire propoziție cu propoziție. La text persuasiv: `anti-tipare-ai.md` §J.
 6. **PASUL DOI** — reauditează textul corectat; maxim 2 cicluri pe FINAL, apoi escaladează. Observațiile rămân interne.
 7. **POARTA DE LIVRARE** — verifică pe raportul deja rulat (fără rulare obligatorie doar cu `--scor`; `scor_automat=X/13` e penalizare deterministă, nu notă):
    - fără fapte, cifre, citate sau date de business inventate; incertitudinea reală păstrată;
@@ -86,7 +88,7 @@ Exemplu cap-coadă: `references/limba/flux-exemplu.md`.
    - erori certe + acord manual în titlu, meta, excerpt și heading-uri;
    - citire integrală + `scripts/check-cuvinte.py` (`revizie-contextuala.md` §acces, fără lookup automat; neclar se întreabă);
    - semnale stilistice și `--human-voice` fără blocere (`PASS` ≠ corectitudine/sens);
-   - revizia contextuală + revizia pe câmpuri trecute (`references/limba/revizie-contextuala.md`);
+   - online: `references/limba/revizie-contextuala.md` (inclusiv câmpuri); texte scurte non-online: citire propoziție cu propoziție;
    - online: titlu concret onorat în corp, deschidere directă, subtitluri coerente; HTML/WP: `references/seo/markup.md` + status explicit Gutenberg (`unverified` fără mediu disposable autorizat); reclame: `--reclame` curat.
    Liste opționale: `references/limba/scoring-checklist.md`, `references/seo/scoring-checklist.md`.
 8. **LIVRARE** — conform modului; livrabilul intră în răspuns, iar la `editare` modificarea e în fișierul indicat cu poarta rerulată și confirmarea scurtă (citire integrală + `--human-voice` fără blocere). Semnalează separat `[DE COMPLETAT: …]`.

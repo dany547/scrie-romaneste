@@ -273,7 +273,13 @@ def main():
         print(__doc__)
         return 0
 
-    sursa = argv[0]
+    sursa, _, _, eroare = _comun.parseaza_argumente(argv)
+    if eroare:
+        print(f"eroare: {eroare}", file=sys.stderr)
+        return 2
+    if sursa is None:
+        print("eroare: lipsește fișierul de verificat", file=sys.stderr)
+        return 2
     try:
         text = _comun.citeste_intrare(sursa)
     except (OSError, UnicodeDecodeError) as e:

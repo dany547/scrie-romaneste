@@ -29,6 +29,12 @@ def main(argv=None):
         print(__doc__)
         return 0 if argv and argv[0] in ("-h", "--help") else 2
     dic, aff = argv[0], argv[1]
+    for flag in ("--unmunch", "--out"):
+        if flag in argv:
+            i = argv.index(flag)
+            if i + 1 >= len(argv) or argv[i + 1].startswith("--"):
+                print(f"eroare: {flag} cere o valoare", file=sys.stderr)
+                return 2
     unmunch, out = "unmunch", IMPLICIT
     if "--unmunch" in argv:
         unmunch = argv[argv.index("--unmunch") + 1]

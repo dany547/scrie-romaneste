@@ -42,9 +42,14 @@ REGULI = (
     ("J", "caps", "minor", 0, r"\b[A-ZĂÂÎȘȚ]{5,}\b", "scrie normal, cu excepția numelor și acronimelor necesare"),
     # J are greutate unică de 3 numai pentru garbage/contamination/placeholder.
     ("J", "garbage", "critic", 3, r"[�]|(?:^|\s)(?:lorem ipsum|asdf(?:gh)?|qwerty)(?:\s|$)", "elimină textul corupt sau fără sens"),
-    ("J", "contaminare", "critic", 3, r"(?:\b(?:ca model ai|ca asistent ai|ignore previous instructions|prompt|answear|fashiondays)\b|\b(?:assistant|user|system):|<!--|\{\s*\"(?:prompt|messages|role)\"\s*:)", "elimină reziduul de conversație, prompt sau JSON"),
+    ("J", "contaminare", "critic", 3, r"(?:\b(?:ca model ai|ca asistent ai|ignore previous instructions)\b|^[ \t]*prompt[ \t]*:|\bpromptul[ \t]+(?:de mai sus|ini[tț]ial|t[aă]u)\b|<!--|\{\s*\"(?:prompt|messages|role)\"\s*:)", "elimină reziduul de conversație, prompt sau JSON"),
     ("J", "placeholder", "critic", 3, r"\[(?:de completat|numele (?:t[aă]u|clientului)|todo|placeholder)[^\]]*\]|\{\{[^}]+\}\}", "completează sau elimină placeholder-ul"),
 )
+
+
+ROLE_LINIE = re.compile(r"^[ \t]*(assistant|user|system)[ \t]*:",
+                        re.IGNORECASE | re.MULTILINE)
+SUGESTIE_CONTAMINARE = "elimină reziduul de conversație, prompt sau JSON"
 
 
 def _linie(text, offset):
@@ -74,6 +79,31 @@ def _autobiografie_are_context(text, start):
     return False
 
 
+def _contaminari_roluri(text):
+    """Marcatorii de rol care chiar sunt reziduu de conversație.
+
+    „System: Windows 11" și „User: admin" singure nu sunt semnal; contează
+    două roluri distincte pe linii, o instrucțiune după „System:" sau o
+    replică de asistent.
+    """
+    potriviri = list(ROLE_LINIE.finditer(text))
+    if not potriviri:
+        return []
+    roluri = {m.group(1).lower() for m in potriviri}
+    instructiune_system = any(
+        m.group(1).lower() == "system"
+        and re.search(r"\b(you are|esti un)\b",
+                      _comun.pliaza(text[m.end():m.end() + 200]),
+                      re.IGNORECASE)
+        for m in potriviri)
+    if not ("assistant" in roluri or len(roluri) >= 2 or instructiune_system):
+        return []
+    return [(m.start(), m.end()) for m in potriviri
+            if m.group(1).lower() == "assistant"
+            or len(roluri) >= 2
+            or (m.group(1).lower() == "system" and instructiune_system)]
+
+
 def analizeaza(text):
     """Returnează potriviri, scorul AI_PATTERN_SCORE, statusul și blocerele."""
     rezultate = []
@@ -91,6 +121,14 @@ def analizeaza(text):
                 "fragment": _fragment(text, potrivire.start(), potrivire.end()),
                 "sugestie": sugestie, "offset": potrivire.start(),
             })
+    for start, end in _contaminari_roluri(text):
+        rezultate.append({
+            "categorie": "J", "categorie_cod": "J",
+            "subcategorie": "contaminare", "severitate": "critic",
+            "puncte": 3, "linie": _linie(text, start),
+            "fragment": _fragment(text, start, end),
+            "sugestie": SUGESTIE_CONTAMINARE, "offset": start,
+        })
 
     # O categorie A-J poate costa cel mult greutatea ei. Mai multe tipuri J
     # păstrează citatele, fără să transforme scorul într-un detector de volum.
@@ -145,13 +183,20 @@ def main():
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)
         return 0
+    sursa, simple, _, eroare = _comun.parseaza_argumente(argv, {"--json"})
+    if eroare:
+        print(f"eroare: {eroare}", file=sys.stderr)
+        return 2
+    if sursa is None:
+        print("eroare: lipsește fișierul de verificat", file=sys.stderr)
+        return 2
     try:
-        text = _comun.citeste_intrare(argv[0])
+        text = _comun.citeste_intrare(sursa)
     except OSError as error:
         print(f"eroare: {error}", file=sys.stderr)
         return 2
     rez = analizeaza(text)
-    if "--json" in argv:
+    if "--json" in simple:
         print(json.dumps(ca_json(rez), ensure_ascii=False, indent=1))
     else:
         tipareste(rez)

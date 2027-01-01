@@ -32,7 +32,7 @@ spune că vorbele există; controlul lexical e `scripts/check-cuvinte.py` plus
 | G | promoțional | sloganuri și promisiuni de tip „descoperă secretul” | cere un fapt verificabil |
 | H | română nenaturală/calcuri | „face sens”, „în termeni de”, „rol crucial” | formulează românește, direct |
 | I | simetrie excesivă/adresare mecanică | „fie că ești…”, „indiferent de…”, „pentru oricine” | numește cazul concret |
-| J | garbage/contamination | CAPS, text corupt, `answear`, `fashiondays`, prompt/JSON/chat/placeholder | **blocer** pentru corupție, contaminare și placeholder |
+| J | garbage/contamination | CAPS, text corupt, reziduu de conversație (linie `Prompt:`, „promptul de mai sus/inițial/tău”, `assistant:`, două roluri distincte pe linii sau `system:` cu instrucțiune, „ca model ai”), JSON/chat/placeholder | **blocer** pentru corupție, contaminare și placeholder |
 
 
 Subcategoria `testat_pe_mine` (D) prinde „testate pe mine”, „inclusiv pe-a mea”,

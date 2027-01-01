@@ -194,15 +194,15 @@ mare.
   ticul cel mai des al textului de model. „Puterea se calculează după suprafață — nu după
   cât de mare e casa." Și `—` (linia de pauză), și `-` cu spații în jur fac același gest:
   o pauză grafică pusă în locul unei virgule, al unui punct sau al subordonării. Corecția:
-  virgulă, punct sau frază nouă; linia de pauză o singură dată pe paragraf, când chiar
-  întrerupe fraza. Categoria `punctuatie_carja`, prag propriu 4/1000 de cuvinte. **Nu sunt
+  virgulă, punct sau frază nouă; cel mult o inciză (liniuță singulară sau pereche) pe
+  paragraf, când chiar întrerupe fraza. Categoria `punctuatie_carja`, prag propriu 4/1000 de cuvinte. **Nu sunt
   semnal**: linia de dialog („— Iar întârzie, a zis femeia"), marcatorul de listă,
   intervalul numeric („10 - 12 zile") și cuvântul compus („prim-ministru").
-- **En-dash-ul `–`**: singura regulă absolută din toată zona de punctuație. În română n-are
-  nicio întrebuințare — compusele și intervalele cer cratimă („10-12 zile"), incizele cer
-  linie de pauză („—"). Intră în text pe două căi, amândouă străine: convenția tipografică
-  engleză pentru intervale și autocorectura editorului. Se scoate de fiecare dată, la orice
-  apariție. Categoria `liniuta_engleza`, severitate `important`.
+- **En-dash-ul `–`**: prin convenția acestui skill, se înlocuiește la orice apariție, ca să
+  păstrezi un singur stil consecvent: cratimă în compuse și intervale („10-12 zile"), linie
+  de pauză („—") în incize. Intră de obicei din convenția tipografică engleză pentru
+  intervale sau din autocorectura editorului. Categoria `liniuta_engleza`, severitate
+  `important`.
 - **Bullet Unicode ca marcator de listă**: „• punctul întâi" în loc de „- punctul întâi".
   Markdown cere cratima; „•" ajunge acolo pentru că textul a fost scris ca într-o fereastră
   de chat și, la publicare, rămâne un caracter care nu se randează ca listă nicăieri. La fel

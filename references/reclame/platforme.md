@@ -43,6 +43,9 @@ Valorile 125 / 40 / 25, des citate în ghiduri terțe, nu au sursă oficială ac
 versiune mai veche sau din specificațiile Lead Ads). Pragul în care „Vezi mai mult" taie textul depinde
 de plasament și nu e confirmat oficial: pune ideea-cheie la început, fără să te bazezi pe o cifră.
 Înainte de producție, verifică limitele în Ads Manager.
+Plafoanele hard 2200 / 255 / 255 nu sunt verificate oficial; `check-reclame.py` le raportează cu
+severitatea `important` (nu `critic`), iar mesajul spune „limita neverificata oficial”. Limitele
+Google din secțiunea anterioară rămân `critic`.
 
 Hashtag-uri: maximum trei; restul sufocă mesajul și scad credibilitatea.
 

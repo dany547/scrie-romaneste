@@ -42,7 +42,8 @@ câmpuri de calculat nu e `[Calculator]`.
 
 ## 4. Lungime
 
-`<title>` stă la ~60 de caractere. Trunchierea în rezultate e pe lățime, nu pe
+`<title>` stă la ~60 de caractere (scriptul semnalează doar peste 65 —
+`CARACTERE_MAX_TITLU`). Trunchierea în rezultate e pe lățime, nu pe
 număr: în română cuvintele sunt mai lungi decât în engleză, deci numeri
 caractere, nu cuvinte. H1-ul din pagină poate depăși; `<title>` nu.
 
