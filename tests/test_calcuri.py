@@ -453,6 +453,8 @@ class TestCalcuri(unittest.TestCase):
         """Noile colocări verb–obiect semnalează calcurile uzuale și tac pe uzul firesc."""
         suspecte = (
             "Am făcut o decizie rapidă ieri.\n",
+            "Fac o decizie grea chiar acum.\n",
+            "Tu faci o decizie pripită.\n",
             "Automatizarea salvează timp echipei în fiecare zi.\n",
             "Am cheltuit douăzeci de minute pe raport.\n",
             "Plătește atenție la detalii.\n",
@@ -478,6 +480,9 @@ class TestCalcuri(unittest.TestCase):
             "Curierul livrează coletul cu valoare ramburs.\n",
             "Livrăm materiale ca să valorificăm stocul.\n",
             "Echipa câștigă încrederea clienților prin dovezi.\n",
+            "Au construit un produs incredibil.\n",
+            "Facultatea a anunțat ieri o decizie importantă.\n",
+            "Am primit factura înainte de decizia finală.\n",
         )
         for text in controale:
             cod, iesire, _ = ruleaza("-", text=text)
