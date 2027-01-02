@@ -530,7 +530,8 @@ CAZURI_TERMENI = {
         ["Fumatul în spații închise este interzis.",
          "Codul muncii cere aerisirea fiecărui spațiu închis."]),
     "suprafata-livrare": (
-        ["Am mărit suprafața de livrare a aplicației."],
+        ["Am mărit suprafața de livrare a aplicației.",
+         "Pagina de start devine suprafața de livrare."],
         ["Suprafața de livrare a curierului acoperă tot codul poștal.",
          "Suprafața de livrare are 40 de metri pătrați și o aplicație de acces."]),
     "construit-live": (
@@ -539,8 +540,11 @@ CAZURI_TERMENI = {
          "Concertul a fost construit live."]),
     "imprastiat-subtire": (
         ["Bugetul este împrăștiat subțire pe zece canale.",
-         "Suntem împrăștiați subțire."],
-        ["Untul se împrăștie subțire pe pâine."]),
+         "Suntem împrăștiați subțire.",
+         "Greșelile sunt împrăștiate subțire prin zeci de rapoarte."],
+        ["Untul se împrăștie subțire pe pâine.",
+         "Semințele se împrăștie subțire pe brazdă.",
+         "Împrăștie subțire crema pe blat."]),
     "in-afara-cutiei": (
         ["Ne cer să gândim în afara cutiei."],
         ["Cablul iese în afara cutiei.",

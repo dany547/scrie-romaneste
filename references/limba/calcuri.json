@@ -170,20 +170,21 @@
     {
       "id": "suprafata-livrare",
       "forme": ["suprafat(?:a|ei|e|ele|elor) de livrare\\b"],
-      "context": ["cod(?:ul|ului)?\\b", "aplicati\\w*", "lansar\\w*", "release\\w*", "functionalitat\\w*", "interfat\\w*", "api\\b"],
+      "context": ["pagin\\w*", "site\\w*", "atac\\w*", "cod(?:ul|ului)?\\b", "aplicati\\w*", "lansar\\w*", "release\\w*", "functionalitat\\w*", "interfat\\w*", "api\\b"],
       "exceptii": ["(?:metri|patrat|curier|depozit|colet)\\w*(?:[\\s,-]+\\w+){0,5}[\\s,-]+suprafat(?:a|ei|e|ele|elor) de livrare", "suprafat(?:a|ei|e|ele|elor) de livrare(?:[\\s,-]+\\w+){0,5}[\\s,-]+(?:metri|patrat|curier|depozit|colet)\\w*"],
       "sugestie": "de recitit în context: calc după «delivery surface»; spune concret: canalul sau locul prin care ajunge la utilizator; nu e verdict"
     },
     {
       "id": "construit-live",
       "forme": ["(?:construi\\w*) (?:live|pe viu)\\b"],
-      "context": ["cod(?:ul|ului)?\\b", "site\\w*", "exploit\\w*", "aplicati\\w*"],
+      "context": ["exploatar\\w*", "cod(?:ul|ului)?\\b", "site\\w*", "exploit\\w*", "aplicati\\w*"],
       "sugestie": "de recitit în context: calc după «built live»; în timp real / în direct / de la zero, sub ochii publicului; nu e verdict"
     },
     {
       "id": "imprastiat-subtire",
       "forme": ["imprasti\\w* (?:prea )?subtire\\b"],
-      "context": ["buget\\w*", "resurs\\w*", "echip\\w*", "efort\\w*", "atenti\\w*", "suntem\\b", "sunteti\\b"],
+      "fara_context": true,
+      "exceptii": ["(?:unt|aluat|crem|vopse|strat|gem|sos|past|lac|adeziv|pamant|nisip|semint|faina)\\w*(?:[\\s,-]+\\w+){0,6}[\\s,-]+imprasti\\w* (?:prea )?subtire\\b", "imprasti\\w* (?:prea )?subtire\\b(?:[\\s,-]+\\w+){0,4}[\\s,-]+(?:unt|aluat|crem|vopse|strat|gem|sos|past|lac|adeziv|pamant|nisip|semint|faina)\\w*"],
       "sugestie": "de recitit în context: calc după «spread thin»; împărțit între prea multe / întins peste prea multe lucruri; nu e verdict"
     },
     {
