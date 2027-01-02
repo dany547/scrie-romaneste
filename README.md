@@ -231,10 +231,11 @@ scrie-romaneste/
 │   │   ├── cli-verificare.md        # Detailed CLI manual; load before advanced or per-script use
 │   │   ├── flux-exemplu.md         # One complete run: request → contract → draft → report → delivery
 │   │   ├── tipare-ro.md            # Romanian-specific failure modes
+│   │   ├── termeni-din-engleza.md  # English terms, metaphors and syntax: decision ladder, glossary
 │   │   ├── gramatica-stil.md       # Agreement, punctuation, spelling, pleonasms
 │   │   ├── scris-eficient.md       # Process techniques: draft/edit, rhythm, concision
 │   │   ├── modelisme.md            # Etymological pleonasms, anglicisms, paronyms
-│   │   ├── calcuri.json            # Static registry of collocations to review (check-calcuri.py, opt-in)
+│   │   ├── calcuri.json            # Static registry of collocations and terms to review (check-calcuri.py)
 │   │   └── scoring-checklist.md    # Pre-delivery language checklist
 │   └── seo/                        # Split by topic so agents load only what a task needs
 │       ├── core.md                 # Technical, on-page, content, Romanian-specific
@@ -262,7 +263,7 @@ scrie-romaneste/
 │   ├── check-human-voice.py        # Conversational filler, punchlines, promo voice, contamination
 │   ├── check-ritm.py               # Sentence/paragraph uniformity (stylometry)
 │   ├── check-cuvinte.py            # Forms missing from the Rospell lexicon -> suspect list for permitted sources
-│   ├── check-calcuri.py            # Opt-in flagger for verb+object collocations to review (static registry)
+│   ├── check-calcuri.py            # Flags calque collocations and terms to review; also run by verifica.py
 │   ├── _hunspell.py                # Opt-in Hunspell suggestions helper (local engine + external dictionary)
 │   ├── construieste-lexicon.py     # Maintainer only: rebuild lexicon/ from Rospell (needs unmunch)
 │   ├── lexicon/                    # lexicon-ro.txt.gz (MPL/LGPL, not MIT) + completari.txt + licence texts
@@ -286,6 +287,7 @@ python3 scripts/verifica.py <file> --json   # structured output for programmatic
 python3 scripts/verifica.py <file> --scor   # scores only
 python3 scripts/verifica.py <file> --prag N   # density threshold (appearances/1000 words)
 python3 scripts/verifica.py <file> --fara-seo  # skip SEO checks (literary text)
+python3 scripts/verifica.py <file> --glosar glossary.json  # add project term rules to the calque check
 python3 scripts/verifica.py <file> --human-voice  # separate voice audit: AI_PATTERN_SCORE/30, STATUS, blockers
 python3 scripts/verifica.py <file> --reclame [--platform google|meta] [--brand "Nume"]  # ad-copy audit (labeled files only)
 
@@ -296,8 +298,9 @@ python3 scripts/check-ritm.py <file>        # rhythm uniformity only
 python3 scripts/check-cuvinte.py <file>     # forms missing from the lexicon, to check on dexonline (exit 0 clean, 1 forms to check, 2 input/lexicon error)
 python3 scripts/check-cuvinte.py <file> --allow terms.txt --tot  # confirmed terms to skip; show all (default cap 10); --lexicon PATH overrides the bundled list
 python3 scripts/check-cuvinte.py <file|-> --sugestii [--dictionar ro_RO] [--allow terms.txt] [--tot]  # opt-in spelling suggestions via local Hunspell
-python3 scripts/check-calcuri.py <file>     # suspicious verb+object collocations to review (opt-in)
+python3 scripts/check-calcuri.py <file>     # calque collocations and terms to review (also part of verifica.py)
 python3 scripts/check-calcuri.py <file|-> --fereastra N --registry PATH  # word window (default 10) and an alternative registry
+python3 scripts/check-calcuri.py <file|-> --glosar glossary.json  # project rules added to the default registry
 python3 scripts/check-modelisme.py <file>   # pleonasms/paronyms only
 python3 scripts/check-seo.py <file>         # SEO structure + title register (clickbait, template, label)
 python3 scripts/check-reclame.py <file>     # ad copy only: limits, policies, empty claims
@@ -318,11 +321,15 @@ Potrivirea ignoră diacriticele, deci verifică și textele fără diacritice sa
 
 <a id="collocation-review-opt-in"></a>
 
-### Verificarea colocărilor (opțional)
+### Verificarea calcurilor (colocări și termeni)
+
+`verifica.py` rulează implicit această verificare: secțiunea `== calcuri`, cheia JSON `calcuri`. Semnalele sunt `minor`, nu intră în `scor_automat` /13, iar comanda iese cu 1 când există cel puțin unul. Pe lângă colocările verb-obiect (`reguli`), `calcuri.json` acceptă reguli de tip `termeni`: `id`, `forme` (regex-uri pliate: minuscule, fără diacritice), `context` (regex-uri pliate; cel puțin unul trebuie să apară în aceeași propoziție) sau `fara_context: true` pentru expresii neambigue, `exceptii` opțional și `sugestie`. `schema_version` rămâne 1; un registru poate avea doar `reguli`, doar `termeni` sau ambele. Liniile au forma `minor|termen_de_verificat|L<linie>|<fragment>|→ <sugestie>`; pentru `termeni`, textul dintre ghilimele și codul sunt ignorate. `--glosar cale.json` (în `check-calcuri.py` și `verifica.py`) adaugă reguli de proiect la registrul implicit; glosarul nu e căutat automat. Formatul și procedura: `references/limba/termeni-din-engleza.md`.
+
+#### Colocările verb-obiect
 
 `check-calcuri.py` semnalează perechi verb–obiect dintr-un registru static restrâns (`references/limba/calcuri.json`; acoperă colocări suspecte de calc precum „a frâna” + „încărcare”, „a face” + „decizie”, „a salva/cheltui” + „timp”, „a plăti” + „atenție”, „a rula” + „campanie/afacere”, „a lovi” + „obiectiv/țintă”, „a livra” + „valoare” și „a construi” + „încredere”, în aceeași propoziție și într-o fereastră limitată de cuvinte — `--fereastra N` sau `--fereastra=N`, implicit 10; `--registry PATH` sau `--registry=PATH` înlocuiește registrul). Potrivirea nu ține cont de diacritice sau majuscule. Formele ambigue („frâna”, „salva”, „cheltui”, „plăti”, „rula”, „lovi”, „livra”, „construi”, „facă”) sunt recunoscute ca verb doar dacă sunt precedate imediat de un marcator de infinitiv/viitor/modalitate/conjunctiv („a frâna”, „pot frâna”, „să facă”); substantivul și imperfectul fără marcator nu sunt semnalate. Sunt excluse și excepțiile legitime din registru (compuse despre sistemul de frânare, substantivul „încărcător”, „timpuriu”, „plătitor”, „lovitură”, „a valorifica”), precum și „încărcătură” (marfa, nu procesul).
 
-Frânarea fizică în apropierea cuvântului „încărcare” („Camionul frânează la rampa de încărcare”) este un fals pozitiv documentat: apare un mesaj neutru care cere recitirea, fără să presupună un calc sau un text de pe un site. Rădăcina obiectului se potrivește și cu adjectivul participial „încărcat”, așa că poate fi semnalată și o propoziție legitimă precum „Camionul încărcat frânează greu în curte”; acesta este un alt fals pozitiv acceptat, care cere doar recitire și nu reprezintă un verdict. Argumentele necunoscute sunt refuzate cu exit 2, nu ignorate în tăcere. Liniile raportului au forma `minor|colocare_de_verificat|L<line>|fragment|→ suggestion`, urmate de liniile `total=` și `nota:`; fragmentele pot conține `|`, deci citește-le ca text. Semnalul cere o revizie, nu confirmă un calc și nu este o eroare: fereastra numără cuvinte, nu analizează sintaxa, iar verdictul se dă la revizia contextuală. Registrul se extinde numai cu colocări verificate manual (surse permise, fără date de client), niciodată automat dintr-un corpus. Verificatorul nu face parte din `verifica.py` și nu contribuie la scorul /13. Exit 0 = nimic de recitit, 1 = cel puțin o pereche de verificat (rezultat normal), 2 = eroare de intrare, registru sau argument necunoscut.
+Frânarea fizică în apropierea cuvântului „încărcare” („Camionul frânează la rampa de încărcare”) este un fals pozitiv documentat: apare un mesaj neutru care cere recitirea, fără să presupună un calc sau un text de pe un site. Rădăcina obiectului se potrivește și cu adjectivul participial „încărcat”, așa că poate fi semnalată și o propoziție legitimă precum „Camionul încărcat frânează greu în curte”; acesta este un alt fals pozitiv acceptat, care cere doar recitire și nu reprezintă un verdict. Argumentele necunoscute sunt refuzate cu exit 2, nu ignorate în tăcere. Liniile raportului au forma `minor|colocare_de_verificat|L<line>|fragment|→ suggestion`, urmate de liniile `total=` și `nota:`; fragmentele pot conține `|`, deci citește-le ca text. Semnalul cere o revizie, nu confirmă un calc și nu este o eroare: fereastra numără cuvinte, nu analizează sintaxa, iar verdictul se dă la revizia contextuală. Registrul se extinde numai cu colocări verificate manual (surse permise, fără date de client), niciodată automat dintr-un corpus. Verificatorul nu contribuie la scorul /13. Exit 0 = nimic de recitit, 1 = cel puțin o pereche de verificat (rezultat normal), 2 = eroare de intrare, registru sau argument necunoscut.
 
 <a id="offline-evaluation-contextual-revision-pilot"></a>
 

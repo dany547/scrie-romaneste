@@ -26,3 +26,5 @@ pentru o singură idee, iar umplutura pentru a atinge un număr de cuvinte e sem
   puncte cu cadență egală.
 - „Nu e X, ci Y" ca ritm de bază.
 - Aceeași imagine finală pe care ai folosit-o la un alt text.
+- Titlu sau expresie tradusă („Călătoria mea cu alergatul”, „m-a lovit diferit”): spui ce s-a întâmplat, cu
+  vorbele tale (`../limba/termeni-din-engleza.md`).

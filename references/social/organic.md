@@ -20,6 +20,8 @@ engagement bait pe LinkedIn și TikTok. Nu scrie cifre pentru ele. Verifică în
 
 - **Prima linie poartă postarea.** Tot ce e după „mai mult" poate să nu fie citit: ideea, nu salutul.
 - **Un mesaj, un singur îndemn.** Cere un lucru concret și verificabil sau nu cere nimic.
+- **Hook și îndemn gândite în română.** „POV:”, „Nu ești pregătit pentru asta” sau „Află mai mult în bio” sunt de
+  regulă șabloane traduse: spune situația și ce găsește omul la link (`../limba/termeni-din-engleza.md`).
 - **Fără interacțiune artificială.** „Salută-mă în comentarii", „dă share dacă", „taguiește un prieten",
   „distribuie, te rog" sunt formule de platformă, fără legătură cu textul. Meta a anunțat (2017, vechi, dar
   singura sursă oficială găsită) că reduce distribuirea postărilor care cer reacții, share sau tag.

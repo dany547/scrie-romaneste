@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rulează toate verificările (tipare AI, modelisme, ritm, SEO) într-o trecere.
+"""Rulează toate verificările (tipare AI, modelisme, ritm, SEO, calcuri) într-o trecere.
 
 Punctul de intrare recomandat pentru agenți: un singur apel, un raport unic,
 scorul combinat calculat automat. Scripturile individuale rămân utile pentru
@@ -11,6 +11,10 @@ puncte: tipare 6 + ritm 3 + modelisme 4); naturalitatea, densitatea de
 informație și sursele rămân la judecata modelului, după listele din
 references/*/scoring-checklist.md. Un scor mic nu garantează un text bun.
 
+Calcurile (colocări + termeni de recitit, din check-calcuri) rulează implicit:
+secțiunea `== calcuri`, cheia JSON `calcuri`. Sunt `minor`, nu intră în scor,
+dar contează la codul de ieșire.
+
 Usage:
     verifica.py <fisier_sau_->
     verifica.py <fisier> --fara-seo    # text literar / fără destinație online
@@ -20,6 +24,7 @@ Usage:
     verifica.py <fisier> --json        # output structurat pentru procesare
     verifica.py <fisier> --prag 5      # densitate apariții/1000 cuvinte
     verifica.py <fisier> --human-voice # audit separat al vocii umane
+    verifica.py <fisier> --glosar cale # termeni proprii (JSON), adăugați
     verifica.py <fisier> --reclame     # audit de anunț (Google/Meta), pentru
                                        # fișiere cu etichete H1:/D1:/Text:/Titlu:
     verifica.py <fisier> --reclame --platform google --brand "Nume" --help
@@ -27,7 +32,7 @@ Usage:
 Exit codes:
     0 = curat pe toate verificările
     1 = cel puțin un semnal raportat
-    2 = eroare de input (inclusiv intrare non-UTF-8 — convertește cu
+    2 = eroare de input, glosar lipsă/defect (inclusiv intrare non-UTF-8 — convertește cu
         iconv, nu reîncerca cu escaping)
 """
 import json
@@ -41,12 +46,14 @@ ritm = _comun.incarca_script("check-ritm")
 seo = _comun.incarca_script("check-seo")
 human_voice = _comun.incarca_script("check-human-voice")
 reclame = _comun.incarca_script("check-reclame")
+calcuri = _comun.incarca_script("check-calcuri")
 
 SCOR_MAXIM = tipare.SCOR_MAXIM + 3 + modelisme.SCOR_MAXIM  # 6 + 3 + 4 = 13
 
 
 def analizeaza_tot(text, prag, cu_seo=True, cu_human_voice=False,
-                   cu_reclame=False, platforma=None, brand=None):
+                   cu_reclame=False, platforma=None, brand=None,
+                   registru=None):
     """Returnează un dict cu rezultatele tuturor verificărilor."""
     rap_t, dep_t, cuvinte = _comun.scaneaza(
         text, tipare.CATEGORII, tipare.CATEGORII_ORIGINAL, prag,
@@ -82,6 +89,7 @@ def analizeaza_tot(text, prag, cu_seo=True, cu_human_voice=False,
         "seo": {"probleme": probleme_seo, "verificat": cu_seo},
         "human_voice": human_voice.analizeaza(text) if cu_human_voice else None,
         "reclame": rez_reclame,
+        "calcuri": calcuri.analizeaza(text, registru or calcuri.incarca_toate()),
         "scor_automat": scor_t + scor_m + scor_r,
         "scor_maxim": SCOR_MAXIM,
     }
@@ -92,7 +100,8 @@ def are_semnale(rez):
                 or rez["modelisme"]["potriviri"] or rez["modelisme"]["depasiri"]
                 or rez["ritm"]["semnale"] or rez["seo"]["probleme"]
                 or (rez["human_voice"] and rez["human_voice"]["potriviri"])
-                or (rez["reclame"] and rez["reclame"]["semnale"]))
+                or (rez["reclame"] and rez["reclame"]["semnale"])
+                or rez["calcuri"])
 
 
 def ca_json(rez):
@@ -124,6 +133,9 @@ def ca_json(rez):
         "human_voice": (human_voice.ca_json(rez["human_voice"])
                         if rez["human_voice"] else None),
         "reclame": (rez["reclame"] if rez["reclame"] else None),
+        "calcuri": [{k: s[k] for k in ("severitate", "categorie", "linie",
+                                       "fragment", "sugestie")}
+                    for s in rez["calcuri"]],
         "de_evaluat_manual": ["naturalitate si ritm perceput", "densitate informatie",
                               "fapte si surse (nimic inventat)", "relevanta pentru public"],
     }
@@ -169,6 +181,11 @@ def tipareste(rez):
         print("== reclame")
         reclame.tipareste(rez["reclame"])
 
+    if rez["calcuri"]:
+        print("== calcuri")
+        for s in rez["calcuri"]:
+            print(calcuri.linie_semnal(s))
+
     print("---")
     print(linie_scor(rez))
     print("de evaluat manual: naturalitate, densitate informatie, fapte/surse "
@@ -184,7 +201,7 @@ def main():
     sursa, simple, valori, eroare = _comun.parseaza_argumente(
         argv,
         {"--fara-seo", "--scor", "--json", "--human-voice", "--reclame"},
-        {"--prag", "--platform", "--brand"})
+        {"--prag", "--platform", "--brand", "--glosar"})
     if eroare:
         print(f"eroare: {eroare}", file=sys.stderr)
         return 2
@@ -209,14 +226,15 @@ def main():
 
     try:
         text = _comun.citeste_intrare(sursa)
-    except (OSError, UnicodeDecodeError) as e:
+        registru = calcuri.incarca_toate(glosar=valori.get("--glosar"))
+    except (OSError, ValueError) as e:
         print(f"eroare: {e}", file=sys.stderr)
         return 2
 
     rez = analizeaza_tot(text, prag, cu_seo="--fara-seo" not in simple,
                          cu_human_voice="--human-voice" in simple,
                          cu_reclame="--reclame" in simple, platforma=platforma,
-                         brand=brand)
+                         brand=brand, registru=registru)
 
     if "--json" in simple:
         print(json.dumps(ca_json(rez), ensure_ascii=False, indent=1))

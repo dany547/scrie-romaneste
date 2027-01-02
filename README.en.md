@@ -231,10 +231,11 @@ scrie-romaneste/
 │   │   ├── cli-verificare.md        # Detailed CLI manual; load before advanced or per-script use
 │   │   ├── flux-exemplu.md         # One complete run: request → contract → draft → report → delivery
 │   │   ├── tipare-ro.md            # Romanian-specific failure modes
+│   │   ├── termeni-din-engleza.md  # English terms, metaphors and syntax: decision ladder, glossary
 │   │   ├── gramatica-stil.md       # Agreement, punctuation, spelling, pleonasms
 │   │   ├── scris-eficient.md       # Process techniques: draft/edit, rhythm, concision
 │   │   ├── modelisme.md            # Etymological pleonasms, anglicisms, paronyms
-│   │   ├── calcuri.json            # Static registry of collocations to review (check-calcuri.py, opt-in)
+│   │   ├── calcuri.json            # Static registry of collocations and terms to review (check-calcuri.py)
 │   │   └── scoring-checklist.md    # Pre-delivery language checklist
 │   └── seo/                        # Split by topic so agents load only what a task needs
 │       ├── core.md                 # Technical, on-page, content, Romanian-specific
@@ -262,7 +263,7 @@ scrie-romaneste/
 │   ├── check-human-voice.py        # Conversational filler, punchlines, promo voice, contamination
 │   ├── check-ritm.py               # Sentence/paragraph uniformity (stylometry)
 │   ├── check-cuvinte.py            # Forms missing from the Rospell lexicon -> suspect list for permitted sources
-│   ├── check-calcuri.py            # Opt-in flagger for verb+object collocations to review (static registry)
+│   ├── check-calcuri.py            # Flags calque collocations and terms to review; also run by verifica.py
 │   ├── _hunspell.py                # Opt-in Hunspell suggestions helper (local engine + external dictionary)
 │   ├── construieste-lexicon.py     # Maintainer only: rebuild lexicon/ from Rospell (needs unmunch)
 │   ├── lexicon/                    # lexicon-ro.txt.gz (MPL/LGPL, not MIT) + completari.txt + licence texts
@@ -286,6 +287,7 @@ python3 scripts/verifica.py <file> --json   # structured output for programmatic
 python3 scripts/verifica.py <file> --scor   # scores only
 python3 scripts/verifica.py <file> --prag N   # density threshold (appearances/1000 words)
 python3 scripts/verifica.py <file> --fara-seo  # skip SEO checks (literary text)
+python3 scripts/verifica.py <file> --glosar glossary.json  # add project term rules to the calque check
 python3 scripts/verifica.py <file> --human-voice  # separate voice audit: AI_PATTERN_SCORE/30, STATUS, blockers
 python3 scripts/verifica.py <file> --reclame [--platform google|meta] [--brand "Nume"]  # ad-copy audit (labeled files only)
 
@@ -296,8 +298,9 @@ python3 scripts/check-ritm.py <file>        # rhythm uniformity only
 python3 scripts/check-cuvinte.py <file>     # forms missing from the lexicon, to check on dexonline (exit 0 clean, 1 forms to check, 2 input/lexicon error)
 python3 scripts/check-cuvinte.py <file> --allow terms.txt --tot  # confirmed terms to skip; show all (default cap 10); --lexicon PATH overrides the bundled list
 python3 scripts/check-cuvinte.py <file|-> --sugestii [--dictionar ro_RO] [--allow terms.txt] [--tot]  # opt-in spelling suggestions via local Hunspell
-python3 scripts/check-calcuri.py <file>     # suspicious verb+object collocations to review (opt-in)
+python3 scripts/check-calcuri.py <file>     # calque collocations and terms to review (also part of verifica.py)
 python3 scripts/check-calcuri.py <file|-> --fereastra N --registry PATH  # word window (default 10) and an alternative registry
+python3 scripts/check-calcuri.py <file|-> --glosar glossary.json  # project rules added to the default registry
 python3 scripts/check-modelisme.py <file>   # pleonasms/paronyms only
 python3 scripts/check-seo.py <file>         # SEO structure + title register (clickbait, template, label)
 python3 scripts/check-reclame.py <file>     # ad copy only: limits, policies, empty claims
@@ -323,7 +326,11 @@ Patterns cover inflected forms, not just dictionary forms.
 
 <a id="collocation-review-opt-in"></a>
 
-### Collocation review (opt-in)
+### Calque review (collocations and terms)
+
+`verifica.py` runs this check by default: the `== calcuri` section, JSON key `calcuri`. Signals are `minor`, stay outside the /13 `scor_automat`, and the command exits 1 when there is at least one. Besides verb-object collocations (`reguli`), `calcuri.json` accepts `termeni` rules: `id`, `forme` (folded regexes: lowercase, no diacritics), `context` (folded regexes; at least one must appear in the same sentence) or `fara_context: true` for unambiguous expressions, optional `exceptii`, and `sugestie`. `schema_version` stays 1; a registry may hold only `reguli`, only `termeni`, or both. Lines read `minor|termen_de_verificat|L<line>|<fragment>|→ <suggestion>`; for `termeni`, quoted text and code are ignored. `--glosar path.json` (in `check-calcuri.py` and `verifica.py`) adds project rules to the default registry; the glossary is not searched for automatically. Format and procedure: `references/limba/termeni-din-engleza.md`.
+
+#### Verb-object collocations
 
 `check-calcuri.py` flags verb–object pairs from a small static registry
 (`references/limba/calcuri.json`; covers common calque collocations such as
@@ -352,7 +359,7 @@ text. A signal is a review prompt, not a confirmed calque and not an error:
 the window counts words, it does not parse syntax, and the decision belongs to
 the contextual-revision pass. The registry grows only with manually verified
 collocations (permitted sources, no client data) — never automatically from a
-corpus. It never runs as part of `verifica.py` and contributes nothing to the
+corpus. It contributes nothing to the
 /13 score. Exit 0 = nothing to review, 1 = at least one pair to review (a
 normal result), 2 = input, registry or unknown-argument error.
 

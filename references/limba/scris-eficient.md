@@ -23,7 +23,8 @@ Din cititor rezultă lexicul. Termenul de specialitate rămâne dacă cititorul 
 folosește el însuși; altfel îl explici o dată sau îl înlocuiești. Împrumuturile
 deja firești într-un domeniu („commit", „deploy", „lead") nu se traduc forțat —
 romgleza e problemă când înlocuiește un cuvânt românesc existent și uzual, nu
-când numește ceva ce n-are nume românesc.
+când numește ceva ce n-are nume românesc. Nici calcul nu e soluție: vezi
+`termeni-din-engleza.md`.
 
 ## 3. Întrebările care găsesc golurile
 

@@ -69,6 +69,9 @@ Nu:
 - Cuvântul-cheie cu topica ruptă în subtitlu — deja în `core.md`, registrul
   „articol SEO".
 
+Titlul unei surse străine nu se traduce: „De ce X schimbă jocul” sau „Tot ce știai despre X e greșit” se
+refac din promisiunea textului tău (`../limba/termeni-din-engleza.md`).
+
 ## 7. Subtitluri (H2/H3)
 
 Mini-titluri, nu etichete de cuprins. Testul: înșiră toate H2-urile. Dacă

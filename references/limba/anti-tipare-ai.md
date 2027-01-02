@@ -158,7 +158,8 @@ devine tic.
 | A performa | A funcționa / A se descurca |
 
 Lista completă de calcuri, prieteni falși și regim prepozițional greșit e în
-`tipare-ro.md`.
+`tipare-ro.md`. Ce faci cu un termen sau o expresie din engleză care nu e în
+tabel: `termeni-din-engleza.md`.
 
 **Fără abuz de diateză pasivă**: preferă vocea activă („Echipa a realizat
 proiectul", nu „Proiectul a fost realizat de către echipă"). Detaliu tehnic în

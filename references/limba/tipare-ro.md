@@ -77,8 +77,8 @@ verifici forma și lema, citești sensurile relevante și registrul, iar termeni
 tehnici îi poți valida și în surse specializate, nu doar în dicționare generale.
 Un anglicism nu e greșit în sine: `review`, `smart` sau `living` au intrare pe
 dexonline și rămân. Pentru un termen ca `gamut`, absent din dicționarul general,
-alegerea (păstrare, adaptare sau echivalent) e o decizie terminologică cu sensul
-verificat, nu un verdict de inexistență — procedura e la „Înlocuirea" de mai jos.
+alegerea urmează scara din `termeni-din-engleza.md`, nu un verdict de inexistență
+— procedura e la „Înlocuirea" de mai jos.
 
 **Cum citești pagina.** Pagina își descrie singură limitele: „Cuvântul … nu este în
 dicționar" și „Niciun rezultat pentru …" spun că forma nu e în sursa aceea,
@@ -96,8 +96,8 @@ se caută și lipiți (`second hand` → `secondhand`).
 | Ce găsești | Ce faci |
 |---|---|
 | Intrare sau paradigmă care conține forma (sau lema ei) | Acceptat. Nu o atingi. Dacă lexiconul o ratează de regulă (`dronele`, `inchi`), forma intră în `scripts/lexicon/completari.txt`, doar după ce dexonline a confirmat-o. |
-| Absentă, stem străin + desinență românească (`gamutul`, `reviewerul`, `livingul`, `spinoff-ul`) | Suspect de romgleză, nu verdict. Cauți lema: `living` e atestat, deci `livingul` e forma lui articulată; `gamut` e neatestat în dicționarul general, deci alegerea terminologică se face cu sensul verificat (vezi „Înlocuirea"), nu din absență. |
-| Absentă, termen englezesc pur, fără desinență (`upscaling`, `shooter`, `tracing`) | Termen străin neadaptat. Dexonline nu are glosar de domeniu: nu confirmă nici existența, nici echivalentul. Nu înlocuiești din burtă; întrebi utilizatorul dacă se tălmăcește sau se lasă (și, lăsat, intră în `--allow`). |
+| Absentă, stem străin + desinență românească (`gamutul`, `reviewerul`, `livingul`, `spinoff-ul`) | Suspect de romgleză, nu verdict. Cauți lema: `living` e atestat, deci `livingul` e forma lui articulată; `gamut` e neatestat în dicționarul general, deci alegerea se face după cititor (vezi „Înlocuirea"), nu din absență. |
+| Absentă, termen englezesc pur, fără desinență (`upscaling`, `shooter`, `tracing`) | Termen străin neadaptat. Dexonline nu are glosar de domeniu: nu confirmă nici existența, nici echivalentul. Nu inventezi un echivalent; aplici scara din `termeni-din-engleza.md`, iar la neclar întrebi. Un termen englezesc păstrat deliberat e valid și intră în `--allow` la `check-cuvinte.py`. |
 | Absentă, formă românească sau derivat cu prefix (`subumflată`, `hiperrealist`, `ultraportabil`) | Nu o corectezi singur. Cauți baza și un sinonim atestat; dacă nu găsești unul cu același sens, întrebi. |
 | Nume de marcă, produs, standard sau domeniu (`webOS`, `eARC`, `nPerf`, `aisemnal`) | Dexonline nu poate confirma un nume propriu. Lași forma, dar o ceri confirmată de utilizator; confirmată, intră în `--allow`. |
 | Neclar (vezi mai sus) | Nu decide; întrebi. |
@@ -121,11 +121,13 @@ context și, unde se poate, în surse — altfel o propui ca variantă și într
 nu o livrezi singur. Sugestiile de sub „nu este în dicționar" nu sunt
 confirmare. Nu copia definiția în text.
 
-Exemplu ipotetic de alegere terminologică, nu de verdict: `gamutul` (L5,
-„spațiul de culori al ecranului") → formă neatestată în dicționarul general →
-`gamut` neatestat și el → propui `gama de culori`, verifici `gamă` și
-`cromatic`, confirmi sensul → alegi varianta cu sensul verificat, eventual cu
-o întrebare către utilizator.
+Exemplu ipotetic de alegere terminologică, nu de verdict: `gamutul` (L5, într-o
+fișă de monitor) → formă neatestată în dicționarul general → scara: (1) cititorii
+spun deja „gamă de culori”? o folosești, după ce confirmi că sensul e același;
+(2) publicul e de specialiști și spune „gamut”: păstrezi termenul, îl explici o
+dată dacă e nevoie și îl treci în `--allow`; (3) altfel spui ce face: „câte
+culori poate afișa ecranul”. Nu construiești o sintagmă nouă doar fiindcă forma
+lipsește din dicționar.
 
 ---
 
@@ -150,10 +152,9 @@ Traducere literală care sună inteligibil, dar nu e română.
 
 | Cuvânt | Sensul greșit (din engleză) | Ce trebuie folosit |
 |---|---|---|
-| locație | loc, amplasare | loc, amplasare (locație = închiriere) |
+| locație | orice „loc”, „sediu”, „spațiu” | loc, sediu, unde e mai simplu; „locație” rămâne la poziție și geolocalizare („locația ta”) și la închiriere |
 | actual, actualmente | propriu-zis, efectiv | propriu-zis, real |
 | eventual | în cele din urmă | în cele din urmă |
-| atașament | fișier atașat | anexă, fișier atașat |
 | sensibil | rezonabil, practic | rezonabil |
 | librărie | bibliotecă | bibliotecă |
 | nuvelă | roman | roman |
@@ -162,13 +163,19 @@ Traducere literală care sună inteligibil, dar nu e română.
 | fizician | medic | medic |
 | a rezuma | a relua o activitate | a relua |
 
+„Atașament” pentru fișierul trimis pe email e azi uzual; nu se corectează
+(„fișier atașat” rămâne mai limpede pentru un public larg).
+
 **„de către" pus mecanic.** Agentul neînsuflețit cere „de", nu „de către":
 *înregistrate de către documente* → **înregistrate de documente**. Iar la diateza
 activă nu-i nevoie deloc: *Raportul a fost procesat de către sistem* → **Sistemul
 a procesat raportul**.
 
 **Termeni tehnici traduși când nu trebuie.** *word embeddings* → „încorporările
-Word" e greșit; e **reprezentări vectoriale ale cuvintelor**. Codul, identificatorii
+Word" e greșit. Pentru un public care lucrează cu ele, rămâne *embeddings*,
+explicat o dată dacă e nevoie; pentru altul, spui ce fac: „cuvintele
+transformate în numere, ca programul să le poată compara”. Scara completă:
+`termeni-din-engleza.md`. Codul, identificatorii
 și numele proprii nu se traduc niciodată: *Telegram* nu devine „Telegrama",
 `for i in range(...)` nu devine „pentru i în interval".
 
