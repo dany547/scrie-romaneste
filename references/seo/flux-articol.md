@@ -78,6 +78,9 @@ Doar pagini care există. Nu inventa URL-uri, nu inventa titluri de articole
 „pe care le vom publica", nu trimite la o categorie goală. Dacă nu cunoști
 arhitectura site-ului, întreabă sau lasă `[DE COMPLETAT: link intern]`.
 
+Ancora se pune pe cuvintele propoziției tale. Nu lipi titlul sursei, cu atât mai puțin în engleză, în
+mijlocul frazei ca text de link.
+
 ## 7. Finalul
 
 Nu rezumat. Capcana concluziei e deja interzisă; „în concluzie" e detector, nu

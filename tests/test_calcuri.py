@@ -5,7 +5,8 @@ Fixează contractul public: liniile `minor|colocare_de_verificat|L<linie>|...`,
 exit 0 (nimic) / 1 (cel puțin o pereche de recitit — caz normal) / 2 (eroare de
 input sau registry lipsă/defect), aceeași propoziție, fereastră pe cuvinte,
 insensibilitate la diacritice și majuscule, excepțiile legitime din registry.
-Scriptul nu intră în `verifica.py` și nu are scor; semnalul nu e eroare.
+Semnalul nu are scor și nu e eroare; `verifica.py` îl arată în `== calcuri`.
+Fixează și al doilea tip de regulă (`termeni`), `--glosar` și integrarea.
 
 Rulează: python3 -m unittest discover -s tests -p test_calcuri.py -v
 """
@@ -19,6 +20,8 @@ from pathlib import Path
 RADACINA = Path(__file__).resolve().parent.parent
 SCRIPTS = RADACINA / "scripts"
 REGISTRY = RADACINA / "references" / "limba" / "calcuri.json"
+sys.path.insert(0, str(SCRIPTS))
+import _comun  # noqa: E402
 
 PERECHE = "Scripturile externe frânează încărcarea paginii.\n"
 
@@ -487,6 +490,337 @@ class TestCalcuri(unittest.TestCase):
         for text in controale:
             cod, iesire, _ = ruleaza("-", text=text)
             self.assertEqual(cod, 0, f"fals pozitiv pe control:\n{text}{iesire}")
+
+
+# --- termeni ----------------------------------------------------------------
+
+# id -> (propoziții semnalate, propoziții legitime care tac)
+CAZURI_TERMENI = {
+    "acreditari": (
+        ["Acreditările contului de administrator au fost trimise pe e-mail.",
+         "Nu păstra credențialele de autentificare în fișier.",
+         "Introdu acreditările.",
+         "Trimite acreditările de cont.",
+         "Automatizarea ține acreditările într-un fișier separat."],
+        ["Acreditările spitalului acoperă și secția de chirurgie, cu cont separat.",
+         "Jurnaliștii primesc acreditările după ce își fac cont.",
+         "Acreditările de presă se ridică pe baza unui cont.",
+         "Acreditarea contului durează o zi.",
+         "Comisia ține cont de acreditările ISO ale furnizorului.",
+         "Legea introduce acreditările obligatorii."]),
+    "analitice": (
+        ["Analiticele aplicației arată o scădere.",
+         "Am oprit temporar: dezactivăm analitice pe site."],
+        ["Analiticele capacități ale utilizatorilor sunt testate.",
+         "Cookie-urile analitice de pe site pot fi refuzate.",
+         "Analiticele contabile se închid lunar pentru fiecare utilizator."]),
+    "instantanee": (
+        ["Instantaneele serverului se șterg după o lună.",
+         "Înainte de actualizare facem instantanee la fiecare fișier."],
+        ["Fotograful expune instantaneele din arhivă lângă un server vechi.",
+         "Serverul răspunde instantaneu.",
+         "Facem plăți instantanee de pe server.",
+         "Instantaneele de la nuntă au ieșit bine."]),
+    "retinere-zero": (
+        ["Furnizorul promite reținere zero pentru date."],
+        ["Există reținere zero la sursă pentru aceste date.",
+         "Contabilul a trecut o reținere zero în stat."]),
+    "spatiu-inchis": (
+        ["Scriptul rulează într-un spațiu închis din browser."],
+        ["Fumatul în spații închise este interzis.",
+         "Codul muncii cere aerisirea fiecărui spațiu închis."]),
+    "suprafata-livrare": (
+        ["Am mărit suprafața de livrare a aplicației.",
+         "Pagina de start devine suprafața de livrare."],
+        ["Suprafața de livrare a curierului acoperă tot codul poștal.",
+         "Suprafața de livrare are 40 de metri pătrați și o aplicație de acces."]),
+    "construit-live": (
+        ["Un exploit construit live, în fața sălii."],
+        ["Orașul a fost construit pe viu, fără planuri.",
+         "Concertul a fost construit live."]),
+    "imprastiat-subtire": (
+        ["Bugetul este împrăștiat subțire pe zece canale.",
+         "Suntem împrăștiați subțire.",
+         "Greșelile sunt împrăștiate subțire prin zeci de rapoarte."],
+        ["Untul se împrăștie subțire pe pâine.",
+         "Semințele se împrăștie subțire pe brazdă.",
+         "Împrăștie subțire crema pe blat."]),
+    "in-afara-cutiei": (
+        ["Ne cer să gândim în afara cutiei."],
+        ["Cablul iese în afara cutiei.",
+         "Lasă ghidul în afara cutiei."]),
+    "din-cutie": (
+        ["Funcția e utilă, dar din cutie era deschisă larg.",
+         "Aplicația merge din cutie, fără setări."],
+        ["Scoate telefonul din cutie și deschide aplicația.",
+         "Manualul din cutie explică setările.",
+         "Bomboanele din cutie s-au terminat."]),
+    "aceeasi-pagina": (
+        ["Vreau să fim toți pe aceeași pagină.",
+         "Suntem pe aceeași pagină cu furnizorul."],
+        ["Tabelele sunt pe aceeași pagină.",
+         "Suntem pe aceeași pagină a manualului."]),
+    "schimbator-de-joc": (
+        ["Noua pompă este un schimbător de joc pentru fermă."],
+        ["Schimbătorul de viteze e nou."]),
+    "mila-in-plus": (
+        ["Mergem o milă în plus pentru fiecare client."],
+        ["Am mers o milă în plus pe faleză.",
+         "Echipa are milă în plus față de animale."]),
+    "face-o-diferenta": (
+        ["Fiecare donație face o diferență.",
+         "Voluntarii fac o diferență în cartier."],
+        ["Lumina face diferența.",
+         "Testul nu face o diferență între cele două loturi.",
+         "Asta face o diferență mică.",
+         "Facem o diferență de trei lei.",
+         "Prețul face o diferență în funcție de vârstă."]),
+    "fruct-jos": (
+        ["Începem cu fructele care atârnă jos din proiect."],
+        ["În livadă, culegem fructele care atârnă jos."]),
+    "la-bord": (
+        ["Aducem clienții noi la bord în două zile.",
+         "Luăm fiecare angajat la bord cu un ghid."],
+        ["Aducem fiecare client la bord înainte ca feribotul să plece.",
+         "În avion, luăm fiecare client la bord pe rând.",
+         "Avem un medic la bord."]),
+    "imbarcare-persoane": (
+        ["Îmbarcarea clienților în platformă durează o zi.",
+         "Firma a scurtat îmbarcarea angajaților."],
+        ["Îmbarcarea clienților în avion începe la nouă, prin aplicație.",
+         "Îmbarcarea clienților durează o oră.",
+         "Compania aeriană a întârziat îmbarcarea clienților.",
+         "Firma aeriană a întârziat îmbarcarea clienților.",
+         "Firma de autobuz a întârziat îmbarcarea clienților."]),
+    "conducere-de-leaduri": (
+        ["Oferim conducere de lead-uri pentru cabinete."],
+        ["Conducerea de proiect revine Anei."]),
+}
+
+
+def linii_termeni(iesire):
+    return [l for l in iesire.splitlines() if l.startswith("minor|termen_de_verificat|")]
+
+
+class TestTermeni(unittest.TestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.modul = _comun.incarca_script("check-calcuri")
+        cls.registru = cls.modul.incarca_registry(str(REGISTRY))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def _json(self, date, nume):
+        cale = Path(self.tmp.name) / nume
+        cale.write_text(json.dumps(date, ensure_ascii=False), encoding="utf-8")
+        return str(cale)
+
+    def _termen(self, **schimbari):
+        termen = {"id": "t", "forme": ["zzz"], "fara_context": True,
+                  "sugestie": "recitește"}
+        termen.update(schimbari)
+        return {k: v for k, v in termen.items() if v is not None}
+
+    def _gasite(self, identificator, text):
+        termen = [t for t in self.registru[1] if t["id"] == identificator]
+        return self.modul.gaseste_termeni(text, termen)
+
+    def test_fiecare_regula_are_cazuri(self):
+        ids = [t["id"] for t in self.registru[1]]
+        self.assertEqual(sorted(ids), sorted(CAZURI_TERMENI))
+        for termen in self.registru[1]:
+            self.assertIn("de recitit în context", termen["sugestie"])
+            self.assertIn("nu e verdict", termen["sugestie"])
+
+    def test_pozitive_cu_si_fara_diacritice(self):
+        for identificator, (pozitive, _) in CAZURI_TERMENI.items():
+            for text in pozitive:
+                for varianta in (text, _comun.pliaza(text), text.upper()):
+                    with self.subTest(identificator, text=varianta):
+                        self.assertEqual(
+                            len(self._gasite(identificator, varianta)), 1)
+
+    def test_cazurile_legitime_tac(self):
+        for identificator, (_, legitime) in CAZURI_TERMENI.items():
+            for text in legitime:
+                for varianta in (text, _comun.pliaza(text)):
+                    with self.subTest(identificator, text=varianta):
+                        self.assertEqual(self._gasite(identificator, varianta), [])
+
+    def test_formatul_raportului(self):
+        cod, iesire, _ = ruleaza("-", text="Noua pompă e un schimbător de joc.\n")
+        self.assertEqual(cod, 1)
+        linii = iesire.splitlines()
+        self.assertEqual(len(linii), 4)
+        self.assertTrue(linii[0].startswith("minor|termen_de_verificat|L1|"))
+        self.assertIn("|→ de recitit în context", linii[0])
+        self.assertEqual(linii[2], "total=1 termen de verificat | 7 cuvinte")
+        self.assertNotIn("perechea", linii[3])
+
+    def test_total_mixt(self):
+        cod, iesire, _ = ruleaza(
+            "-", text=PERECHE + "Un schimbător de joc. Alt schimbător de joc.\n")
+        self.assertEqual(cod, 1)
+        self.assertIn("total=1 colocare de verificat, 2 termeni de verificat |", iesire)
+
+    def test_context_in_alta_propozitie_sau_rand_de_tabel_tace(self):
+        for text in ("Avem un spațiu închis. Browserul merge.\n",
+                     "Avem un spațiu închis.\n\nBrowserul merge.\n",
+                     "- un spațiu închis\n- browser nou\n",
+                     "| spațiu închis |\n| browser |\n"):
+            cod, iesire, _ = ruleaza("-", text=text)
+            self.assertEqual(cod, 0, f"{text!r}\n{iesire}")
+
+    def test_rand_impartit_ramane_prins(self):
+        cod, iesire, _ = ruleaza("-", text="Un schimbător\nde joc.\n")
+        self.assertEqual(cod, 1, iesire)
+
+    def test_cod_url_si_citate_sunt_ignorate(self):
+        for text in (
+                "Eticheta „schimbător de joc” apare în meniu.\n",
+                "Eticheta „schimbător de joc\" apare în meniu.\n",
+                "Eticheta «schimbător de joc» apare în meniu.\n",
+                "Eticheta \"schimbător de joc\" apare în meniu.\n",
+                "Eticheta “schimbător de joc” apare în meniu.\n",
+                "Cheia `schimbator de joc` e veche.\n",
+                "```\nschimbator de joc\n```\n",
+                "~~~text\nschimbator de joc\n",
+                "Un spațiu închis, vezi https://exemplu.ro/browser\n",
+                # contextul citat nu contează
+                "Un spațiu închis lângă butonul „browser”.\n",
+                # punctul din citat nu mută contextul
+                "Browserul scrie „Gata.” Un spațiu închis ajunge.\n"):
+            cod, iesire, _ = ruleaza("-", text=text)
+            self.assertEqual(cod, 0, f"{text!r}\n{iesire}")
+
+    def test_mascarea_nu_leaga_cuvintele(self):
+        for text in ("Un schimbător „mare” de joc.\n", "Un schimbător `x` de joc.\n"):
+            cod, iesire, _ = ruleaza("-", text=text)
+            self.assertEqual(cod, 0, f"{text!r}\n{iesire}")
+
+    def test_ghilimele_nepereche_nu_ascund_paragraful_urmator(self):
+        text = "Un ecran de 5\" nou.\n\nUn schimbător de joc „real”.\n"
+        cod, iesire, _ = ruleaza("-", text=text)
+        self.assertEqual(cod, 1, iesire)
+        self.assertIn("|L3|", iesire)
+
+    def test_registru_doar_termeni(self):
+        cale = self._json({"schema_version": 1, "termeni": [self._termen()]}, "t.json")
+        cod, iesire, _ = ruleaza("-", "--registry", cale, text=PERECHE + "zzz.\n")
+        self.assertEqual(cod, 1)
+        self.assertEqual(len(linii_termeni(iesire)), 1)
+        self.assertNotIn("colocare_de_verificat", iesire)
+
+    def test_glosar_se_adauga_si_se_combina_cu_registry(self):
+        glosar = self._json({"schema_version": 1, "termeni": [self._termen()]}, "g.json")
+        baza = self._json({"schema_version": 1, "termeni": [
+            self._termen(id="b", forme=["yyy"])]}, "b.json")
+        text = PERECHE + "zzz. yyy.\n"
+        cod, iesire, _ = ruleaza("-", f"--glosar={glosar}", text=text)
+        self.assertEqual(cod, 1)
+        self.assertIn("colocare_de_verificat", iesire)
+        self.assertEqual(len(linii_termeni(iesire)), 1)
+        cod, iesire, _ = ruleaza("-", "--registry", baza, "--glosar", glosar, text=text)
+        self.assertEqual(cod, 1)
+        self.assertNotIn("colocare_de_verificat", iesire)
+        self.assertEqual(len(linii_termeni(iesire)), 2)
+
+    def test_glosar_defect_e_exit_2_in_ambele_scripturi(self):
+        rupt = Path(self.tmp.name) / "rupt.json"
+        rupt.write_text("{", encoding="utf-8")
+        gol = self._json({"schema_version": 1}, "gol.json")
+        for cale in ("/nu/exista.json", str(rupt), gol):
+            for script in ("check-calcuri.py", "verifica.py"):
+                r = subprocess.run(
+                    [sys.executable, str(SCRIPTS / script), "-", "--glosar", cale],
+                    input="Text.\n", capture_output=True, text=True, encoding="utf-8")
+                self.assertEqual(r.returncode, 2, (script, cale))
+                self.assertIn("eroare:", r.stderr)
+                self.assertNotIn("Traceback", r.stderr)
+
+    def test_termeni_invalizi_sunt_respinsi(self):
+        invalide = (
+            "nu-e-obiect",
+            self._termen(id=None), self._termen(sugestie=" "),
+            self._termen(forme=None), self._termen(forme=[]),
+            self._termen(forme="zzz"), self._termen(forme=["("]),
+            self._termen(forme=["Zzz"]), self._termen(forme=["ș"]),
+            self._termen(forme=["z*"]),
+            self._termen(fara_context=None),
+            self._termen(fara_context=False), self._termen(fara_context=1),
+            self._termen(context=["a"]),
+            self._termen(fara_context=None, context=[]),
+            self._termen(fara_context=None, context=["("]),
+            self._termen(exceptii=["("]), self._termen(exceptii="a"),
+        )
+        for termen in invalide:
+            cale = self._json({"schema_version": 1, "termeni": [termen]}, "i.json")
+            cod, _, eroare = ruleaza("-", "--registry", cale, text="a\n")
+            self.assertEqual(cod, 2, termen)
+            self.assertIn("eroare: registry-ul", eroare)
+
+    def test_liste_de_tip_gresit_sunt_respinse(self):
+        for date in ({"schema_version": 1, "termeni": {}},
+                     {"schema_version": 1, "reguli": {}, "termeni": [self._termen()]},
+                     {"schema_version": 1, "reguli": [], "termeni": []}):
+            cale = self._json(date, "l.json")
+            cod, _, _ = ruleaza("-", "--registry", cale, text="a\n")
+            self.assertEqual(cod, 2, date)
+
+
+class TestVerificaCalcuri(unittest.TestCase):
+
+    def _verifica(self, *argumente, text):
+        r = subprocess.run(
+            [sys.executable, str(SCRIPTS / "verifica.py"), "-", "--fara-seo", *argumente],
+            input=text, capture_output=True, text=True, encoding="utf-8")
+        self.assertNotIn("Traceback", r.stderr)
+        return r.returncode, r.stdout
+
+    def test_sectiune_text_si_scor_neschimbat(self):
+        cod, iesire = self._verifica(text="Pompa nouă e un schimbător de joc.\n")
+        self.assertEqual(cod, 1)
+        self.assertIn("== calcuri\nminor|termen_de_verificat|L1|", iesire)
+        self.assertIn("scor_automat=0/13 ", iesire)
+        cod, scor = self._verifica("--scor", text="Pompa nouă e un schimbător de joc.\n")
+        self.assertEqual(cod, 1)
+        self.assertEqual(scor, "scor_automat=0/13 (tipare=0/6, ritm=0/3, modelisme=0/4)\n")
+
+    def test_json(self):
+        cod, iesire = self._verifica(
+            "--json", text=PERECHE + "Un schimbător de joc.\n")
+        self.assertEqual(cod, 1)
+        date = json.loads(iesire)
+        self.assertEqual([c["categorie"] for c in date["calcuri"]],
+                         ["colocare_de_verificat", "termen_de_verificat"])
+        self.assertEqual(sorted(date["calcuri"][0]),
+                         ["categorie", "fragment", "linie", "severitate", "sugestie"])
+        self.assertEqual(date["scor_automat"], 0)
+        cod, iesire = self._verifica("--json", text="Pompa merge bine.\n")
+        self.assertEqual((cod, json.loads(iesire)["calcuri"]), (0, []))
+
+    def test_glosar(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cale = Path(tmp) / "g.json"
+            cale.write_text(json.dumps({"schema_version": 1, "termeni": [{
+                "id": "t", "forme": ["zzz"], "fara_context": True,
+                "sugestie": "alt cuvânt"}]}), encoding="utf-8")
+            cod, iesire = self._verifica("--glosar", str(cale), text="Un zzz aici.\n")
+        self.assertEqual(cod, 1)
+        self.assertIn("|→ alt cuvânt", iesire)
+
+    def test_fixtureurile_bune_nu_primesc_semnale(self):
+        fixtures = RADACINA / "tests" / "fixtures"
+        nume = ["bun-articol.md", "human-voice-curat.md", "pereche-dupa.md",
+                "reclame-google-bun.md", "reclame-meta-bun.md"]
+        nume += sorted(p.name for p in fixtures.glob("legit-*.md"))
+        for n in nume:
+            cod, iesire, _ = ruleaza(str(fixtures / n))
+            self.assertEqual(cod, 0, f"{n}\n{iesire}")
 
 
 if __name__ == "__main__":

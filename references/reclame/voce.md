@@ -16,6 +16,9 @@ payoff maxim în 30/90 de caractere, pe un cititor care nu te-a căutat.
   textul nu repeta „cumpără acum" mecanic — spune ce se întâmplă la clic
   („vezi compoziția completă", „testează setul de 7 zile").
 
+Titlul și îndemnul se scriu în română, nu se traduc: „Obține-l pe al tău acum” (get yours now) devine ce
+se întâmplă la clic („Alege mărimea”). Termenii urmează `../limba/termeni-din-engleza.md`.
+
 ## Testul schimbării de brand
 
 Citește anunțul înlocuind numele brandului cu al concurentului. Dacă totul

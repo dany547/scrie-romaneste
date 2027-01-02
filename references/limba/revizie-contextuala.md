@@ -24,6 +24,8 @@ concretă e aici?”; dacă nu există, taie propoziția, nu o rescrie):
    potrivesc profilului ales? (Ghid practic: `verbe-potrivite.md`.)
 2. **Sensul expresiei:** formula există ca formulă, sau sunt doar cuvinte
    corecte puse unul lângă altul? Expresiile nu se traduc cuvânt cu cuvânt.
+   Test de retraducere: dacă fraza se înțelege abia retradusă în engleză, o
+   rescrii (`termeni-din-engleza.md`).
 3. **Referentul:** fiecare pronume, demonstrativ și posesiv trimite la un
    singur candidat? Cu doi-trei candidați în frază, înlocuiești cu
    substantivul — repetiția clară bate eleganța ambiguă.
@@ -109,7 +111,7 @@ Aceasta este extinderea obligatorie a reviziei contextuale înainte de livrarea 
 
 **Ordinea de citire (în doi pași):**
 1. **Ca snippet și outline (standalone):** citește perechea SEO title + meta/excerpt ca rezultat de căutare și lista H1 → H2/H3 ca schelet al paginii. Verifică: referenți proprii fără corp, promisiune clară fără șablon sau clickbait, fără etichete plate. **SEO title și H1 pot coincide legitim** — nu cere variație artificială între ele; evită însă repetarea inutilă a titlului în meta descriere (meta continuă promisiunea, nu o parafrazează gol).
-2. **Față de secțiunea reală și decizia cititorului (brief):** confruntă fiecare câmp cu corpul efectiv al secțiunii și cu decizia cititorului + dovezile confirmate din CONTRACT/CONTEXT. Promisiunea din titlu, meta, excerpt și fiecare subtitlu trebuie onorată de textul real, fără fapte inventate și fără exagerări.
+2. **Față de secțiunea reală și decizia cititorului (brief):** confruntă fiecare câmp cu corpul efectiv al secțiunii și cu decizia cititorului + dovezile confirmate din CONTRACT/CONTEXT (la o sursă străină: faptele în română). Promisiunea din titlu, meta, excerpt și fiecare subtitlu trebuie onorată de textul real, fără fapte inventate și fără exagerări.
 
 **Formatul rezultatului per câmp:**
 - Fiecare câmp listat primește un **verdict explicit** (`OK`, `eroare susținută`, `suspiciune contextuală`, `preferință`, `neclar`).
@@ -117,7 +119,7 @@ Aceasta este extinderea obligatorie a reviziei contextuale înainte de livrarea 
 - Pentru `neclar` și `preferință`, **nu cere și nu inventa o înlocuire**: la `neclar` notează exact ce dovadă/clarificare lipsește (întrebi); la `preferință` păstrează formularea existentă (sau notează că rămâne la alegerea autorului).
 
 **Context separat, auto-review și separarea de markup:**
-- Când gazda sau coordonatorul suportă și permite un reviewer în **context proaspăt**, trimite un prompt mărginit: câmpurile + textul final + decizia cititorului / brieful + dovezile confirmate — **fără** raționamentul intern sau justificările scriitorului.
+- Când gazda sau coordonatorul suportă și permite un reviewer în **context proaspăt**, trimite un prompt mărginit: câmpurile + textul final + decizia cititorului / brieful + dovezile confirmate, ca fapte în română, nu sursa străină — **fără** raționamentul intern sau justificările scriitorului.
 - Dacă un context separat nu e disponibil sau nu e permis, rulează aceeași revizie pe câmpuri ca **auto-review** și declară explicit asta.
 - **Reviewer-ul nu editează markup crud** (HTML, blocuri Gutenberg, fișiere sursă): livrează doar verdictul, citatul, motivul și înlocuirea minimă de text; aplicarea în markup urmează `references/seo/markup.md`.
 
@@ -176,7 +178,7 @@ le copiezi ca șabloane.
    recitit în context, fără calc sau site prezise). Se păstrează amândouă,
    pentru că perechea de cuvinte nu e delict — construcția e cea judecată.
    `scripts/check-calcuri.py`
-   (opt-in, `references/limba/calcuri.json`) marchează perechi din familia
+   (rulat și de `verifica.py`; `references/limba/calcuri.json`) marchează perechi din familia
    asta pentru recitire, pe aceeași propoziție, într-o fereastră pe cuvinte;
    semnalul e punct de plecare pentru trecerea asta, nu verdict.
 

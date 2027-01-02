@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "draft_nevalidat_uman",
-  "descriere": "Registry static de colocări suspecte de calc, de recitit în context — nu verdicte. Fiecare regulă leagă forme ale unui verb de forme ale obiectului lui: scanarea marchează perechi pe aceeași propoziție, într-o fereastră pe cuvinte (scripts/check-calcuri.py), iar decizia o dă revizia contextuală (revizie-contextuala.md). Formele și pattern-urile se scriu pliat (minuscule, fără diacritice — validarea refuză altfel): stems se potrivesc ca prefix la început de cuvânt; excepțiile sunt regex-uri pliate, suprimate la suprapunere cu forma prinsă; verb_contexte cere o marcă de infinitiv/viitor/modal imediat în fața unei forme ambigue. Sugestia e neutră: marchează perechea pentru recitire, fără să prezinte calc sau un site (frânare fizică legitimă — ex. la rampa de încărcare — e fals pozitiv acceptat, documentat). Registry-ul crește doar cu colocări verificate manual, în surse permise, nu automat din corpus; fără date de client. Etichetele sunt provizorii până la validare umană.",
+  "descriere": "Registry static de colocări suspecte de calc, de recitit în context — nu verdicte. Fiecare regulă leagă forme ale unui verb de forme ale obiectului lui: scanarea marchează perechi pe aceeași propoziție, într-o fereastră pe cuvinte (scripts/check-calcuri.py), iar decizia o dă revizia contextuală (revizie-contextuala.md). Formele și pattern-urile se scriu pliat (minuscule, fără diacritice — validarea refuză altfel): stems se potrivesc ca prefix la început de cuvânt; excepțiile sunt regex-uri pliate, suprimate la suprapunere cu forma prinsă; verb_contexte cere o marcă de infinitiv/viitor/modal imediat în fața unei forme ambigue. Sugestia e neutră: marchează perechea pentru recitire, fără să prezinte calc sau un site (frânare fizică legitimă — ex. la rampa de încărcare — e fals pozitiv acceptat, documentat). Registry-ul crește doar cu colocări verificate manual, în surse permise, nu automat din corpus; fără date de client. «termeni» sunt cuvinte sau sintagme izolate: «forme» + «context» în aceeași propoziție (sau «fara_context»: true), cu «exceptii» care tac doar dacă se suprapun cu potrivirea; toate sunt regex-uri pliate, de la început de cuvânt. Etichetele sunt provizorii până la validare umană.",
   "reguli": [
     {
       "id": "frana-incarcare",
@@ -130,6 +130,127 @@
       "obiect_stem": ["incred"],
       "exceptii_obiect": ["incredibil\\w*"],
       "sugestie": "de recitit în context: «a construi» lângă încredere poate fi calc (alternativă uzuală: a câștiga încrederea); nu e verdict"
+    }
+  ],
+  "termeni": [
+    {
+      "id": "acreditari",
+      "forme": ["acreditari(?:le|lor)?\\b", "credentiale(?:le|lor)?\\b"],
+      "context": ["parol\\w*", "chei(?:a|le|lor|e)?\\b", "secret\\w*", "automatizar\\w*", "cont(?:ul|ului|uri|urile|urilor)\\b", "de cont\\b", "introdu(?:ci|ceti)?\\b", "autentific\\w*", "token\\w*", "login\\w*", "logar\\w*", "server\\w*"],
+      "exceptii": ["acreditari(?:le|lor)? de presa", "(?:spital|clinic|laborator|universit|facultat|jurnalist|institut|scoal)\\w*(?:[\\s,-]+\\w+){0,5}[\\s,-]+acreditari(?:le|lor)?\\b", "acreditari(?:le|lor)?\\b(?:[\\s,-]+\\w+){0,5}[\\s,-]+(?:spital|clinic|laborator|universit|facultat|jurnalist|institut|scoal)\\w*"],
+      "sugestie": "de recitit în context: calc după «credentials»; pentru parole, chei și tokenuri: date de acces / date de autentificare / chei și parole; nu e verdict"
+    },
+    {
+      "id": "analitice",
+      "forme": ["analitice(?:le|lor)\\b", "(?:instala\\w*|adaug\\w*|configur\\w*|activa\\w*|dezactiv\\w*|oprim|opriti|pornim|porniti) analitice\\b"],
+      "context": ["aplicati\\w*", "site\\w*", "trafic\\w*", "opri\\w*", "porni\\w*", "dezactiva\\w*", "tablou\\w*", "utilizator\\w*", "vizitator\\w*"],
+      "exceptii": ["(?:capacitat|abilitat|metod|chimi|balant|contabil)\\w*(?:[\\s,-]+\\w+){0,3}[\\s,-]+analitice\\w*", "analitice\\w*(?:[\\s,-]+\\w+){0,3}[\\s,-]+(?:capacitat|abilitat|metod|chimi|balant|contabil)\\w*"],
+      "sugestie": "de recitit în context: calc după «analytics»; ca substantiv: statistici de trafic / date de utilizare / unealta de analiză; nu e verdict"
+    },
+    {
+      "id": "instantanee",
+      "forme": ["instantane(?:ele|elor|ul|ului)\\b", "un instantaneu\\b", "(?:facem|faceti|face|fac|cream|creeaza|salvam|salveaza|pastram|restauram) instantanee\\b"],
+      "context": ["fisier\\w*", "backup\\w*", "server\\w*", "versiun\\w*", "restaur\\w*", "baz(?:a|ei|e|ele) de date", "disc(?:ul|ului|uri)?\\b"],
+      "exceptii": ["(?:fotograf|aparat foto|expozit)\\w*(?:[\\s,-]+\\w+){0,5}[\\s,-]+instantane(?:ele|elor|ul|ului|u|e)\\b", "instantane(?:ele|elor|ul|ului|u|e)\\b(?:[\\s,-]+\\w+){0,5}[\\s,-]+(?:fotograf|aparat foto|expozit)\\w*"],
+      "sugestie": "de recitit în context: calc după «snapshot»; pentru sisteme: copie de stare / punct de restaurare / copie de siguranță; nu e verdict"
+    },
+    {
+      "id": "retinere-zero",
+      "forme": ["retinere(?:a)? (?:de )?zero\\b"],
+      "context": ["date(?:le|lor)?\\b", "api\\b", "furnizor\\w*", "server\\w*", "jurnal\\w*", "mesaj\\w*", "conversati\\w*"],
+      "exceptii": ["retinere(?:a)? (?:de )?zero (?:la sursa|din salariu)"],
+      "sugestie": "de recitit în context: calc după «zero retention»; spune ce se întâmplă: datele nu sunt păstrate / se șterg imediat; nu e verdict"
+    },
+    {
+      "id": "spatiu-inchis",
+      "forme": ["spati(?:u|ul|ului|i|ile|ilor) inchis(?:a|e|ele|elor|i)?\\b"],
+      "context": ["browser\\w*", "script\\w*", "javascript", "iframe\\w*", "cod(?:ul|ului)? (?:sursa|necunoscut|nesigur|generat|strain)", "executi\\w* (?:de |a )?cod\\w*", "ruleaz\\w* cod(?:ul)?\\b"],
+      "sugestie": "de recitit în context: calc după «sandbox»; mediu izolat (engl. sandbox); nu e verdict"
+    },
+    {
+      "id": "suprafata-livrare",
+      "forme": ["suprafat(?:a|ei|e|ele|elor) de livrare\\b"],
+      "context": ["pagin\\w*", "site\\w*", "atac\\w*", "cod(?:ul|ului)?\\b", "aplicati\\w*", "lansar\\w*", "release\\w*", "functionalitat\\w*", "interfat\\w*", "api\\b"],
+      "exceptii": ["(?:metri|patrat|curier|depozit|colet)\\w*(?:[\\s,-]+\\w+){0,5}[\\s,-]+suprafat(?:a|ei|e|ele|elor) de livrare", "suprafat(?:a|ei|e|ele|elor) de livrare(?:[\\s,-]+\\w+){0,5}[\\s,-]+(?:metri|patrat|curier|depozit|colet)\\w*"],
+      "sugestie": "de recitit în context: calc după «delivery surface»; spune concret: canalul sau locul prin care ajunge la utilizator; nu e verdict"
+    },
+    {
+      "id": "construit-live",
+      "forme": ["(?:construi\\w*) (?:live|pe viu)\\b"],
+      "context": ["exploatar\\w*", "cod(?:ul|ului)?\\b", "site\\w*", "exploit\\w*", "aplicati\\w*"],
+      "sugestie": "de recitit în context: calc după «built live»; în timp real / în direct / de la zero, sub ochii publicului; nu e verdict"
+    },
+    {
+      "id": "imprastiat-subtire",
+      "forme": ["imprasti\\w* (?:prea )?subtire\\b"],
+      "fara_context": true,
+      "exceptii": ["(?:unt|aluat|crem|vopse|strat|gem|sos|past|lac|adeziv|pamant|nisip|semint|faina)\\w*(?:[\\s,-]+\\w+){0,6}[\\s,-]+imprasti\\w* (?:prea )?subtire\\b", "imprasti\\w* (?:prea )?subtire\\b(?:[\\s,-]+\\w+){0,4}[\\s,-]+(?:unt|aluat|crem|vopse|strat|gem|sos|past|lac|adeziv|pamant|nisip|semint|faina)\\w*"],
+      "sugestie": "de recitit în context: calc după «spread thin»; împărțit între prea multe / întins peste prea multe lucruri; nu e verdict"
+    },
+    {
+      "id": "in-afara-cutiei",
+      "forme": ["(?:gandi\\w*|gande\\w*) (?:\\w+ )?in afara cutiei\\b"],
+      "fara_context": true,
+      "sugestie": "de recitit în context: calc după «think outside the box»; altfel decât de obicei / dincolo de tipare; nu e verdict"
+    },
+    {
+      "id": "din-cutie",
+      "forme": ["din cutie\\b"],
+      "context": ["functi(?:a|e|ei|i|ile|ilor)\\b", "setar\\w*", "aplicati\\w*", "configur\\w*", "implicit\\w*", "software\\w*", "platform\\w*"],
+      "exceptii": ["(?:sco(?:t|ti|ate|atem|ateti|s|asa)|lua\\w*|ia|iau|lipse\\w*|cabl\\w*|accesori\\w*|manual\\w*)(?:[\\s,-]+\\w+){0,4}[\\s,-]+din cutie\\b"],
+      "sugestie": "de recitit în context: calc după «out of the box»; implicit / din setările inițiale / fără configurare (literal, despre o cutie, e corect); nu e verdict"
+    },
+    {
+      "id": "aceeasi-pagina",
+      "forme": ["(?:suntem|sunteti|sa fim|sa fiti|sa ramanem|ramanem) (?:\\w+ )?pe aceeasi pagina\\b"],
+      "fara_context": true,
+      "exceptii": ["pe aceeasi pagina (?:a|al|ale|de|din)\\b"],
+      "sugestie": "de recitit în context: poate fi calc după «on the same page»; ne-am înțeles / vedem lucrurile la fel (literal, despre o pagină, e corect); nu e verdict"
+    },
+    {
+      "id": "schimbator-de-joc",
+      "forme": ["schimbator(?:ul|ului|i|ii|ilor)? de joc\\b"],
+      "fara_context": true,
+      "sugestie": "de recitit în context: calc după «game changer»; spune ce schimbă concret / o schimbare hotărâtoare; nu e verdict"
+    },
+    {
+      "id": "mila-in-plus",
+      "forme": ["(?:merg\\w*|mers|fac\\w*|parcurg\\w*) (?:(?:inca )?o |acea )?mila (?:in plus|suplimentara|extra)\\b"],
+      "context": ["client\\w*", "echip\\w*", "servici\\w*", "proiect\\w*", "angajat\\w*", "coleg\\w*", "firm\\w*"],
+      "sugestie": "de recitit în context: calc după «go the extra mile»; face mai mult decât i se cere / un efort în plus (distanța reală e corectă); nu e verdict"
+    },
+    {
+      "id": "face-o-diferenta",
+      "forme": ["(?:fac|faci|face|facem|faceti|facut|faca) o diferenta(?=\\s*(?:[.!?…]|$)|\\s+(?:in|pentru|la)\\b)"],
+      "fara_context": true,
+      "exceptii": ["o diferenta (?:in functie|in plus|in minus|la pret|de)\\b"],
+      "sugestie": "de recitit în context: poate fi calc după «make a difference»; contează / face diferența / schimbă lucrurile (o scădere sau o deosebire reală e corectă); nu e verdict"
+    },
+    {
+      "id": "fruct-jos",
+      "forme": ["fruct(?:ul|ului|e|ele|elor)? (?:care )?atarn\\w* (?:cel mai )?jos\\b"],
+      "context": ["proiect\\w*", "vanzar\\w*", "optimiz\\w*", "castig\\w*", "client\\w*", "buget\\w*", "echip\\w*", "priorit\\w*", "conversi\\w*", "strategi\\w*"],
+      "sugestie": "de recitit în context: calc după «low-hanging fruit»; câștigurile ușoare / ce se rezolvă cel mai repede; nu e verdict"
+    },
+    {
+      "id": "la-bord",
+      "forme": ["(?:adu(?:c|ce|cem|ceti|cand|s)|luam|luati|lua|luat|iau|ia) (?:\\w+ ){0,2}(?:client|angajat|coleg|utilizator)\\w*(?: \\w+){0,2} la bord\\b"],
+      "fara_context": true,
+      "exceptii": ["(?:avion|aeronav|aeroport|nav|vapor|feribot|iaht|croazier|pasager|zbor|echipaj|masin|tren|autocar|autobuz|aerian)\\w*(?:[\\s,-]+\\w+){0,8}[\\s,-]+la bord\\b", "la bord\\b(?:[\\s,-]+\\w+){0,8}[\\s,-]+(?:avion|aeronav|aeroport|nav|vapor|feribot|iaht|croazier|pasager|zbor|echipaj|masin|tren|autocar|autobuz|aerian)\\w*", "(?:avion|aeronav|aeroport|nav|vapor|feribot|iaht|croazier|pasager|zbor|echipaj|masin|tren|autocar|autobuz|aerian)\\w*[^.!?\\n]{0,60}la bord\\b"],
+      "sugestie": "de recitit în context: calc după «bring on board» / «onboarding»; a integra / a primi în echipă / a instrui noii veniți; nu e verdict"
+    },
+    {
+      "id": "imbarcare-persoane",
+      "forme": ["imbarcar(?:e|ea|ii) (?:a )?(?:\\w+ )?(?:client|angajat|utilizator)\\w*"],
+      "context": ["platform\\w*", "aplicati\\w*", "cont(?:ul|ului|uri)?\\b", "companie\\w*", "firm\\w*", "contract\\w*", "instruir\\w*", "training\\w*", "software\\w*"],
+      "exceptii": ["(?:avion|aeronav|aeroport|nav|vapor|feribot|iaht|croazier|pasager|zbor|echipaj|masin|tren|autocar|autobuz|aerian)\\w*(?:[\\s,-]+\\w+){0,8}[\\s,-]+imbarcar(?:e|ea|ii)", "imbarcar(?:e|ea|ii)(?:[\\s,-]+\\w+){0,8}[\\s,-]+(?:avion|aeronav|aeroport|nav|vapor|feribot|iaht|croazier|pasager|zbor|echipaj|masin|tren|autocar|autobuz|aerian)\\w*"],
+      "sugestie": "de recitit în context: calc după «onboarding»; integrare (angajați) / activare sau înrolare (clienți, utilizatori); nu e verdict"
+    },
+    {
+      "id": "conducere-de-leaduri",
+      "forme": ["conducere(?:a)? de lead(?:-?uri\\w*)?\\b"],
+      "fara_context": true,
+      "sugestie": "de recitit în context: calc după «lead generation / lead management»; generare sau gestionare de cereri (lead = potențial client); nu e verdict"
     }
   ]
 }
